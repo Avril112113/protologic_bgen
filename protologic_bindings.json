@@ -646,6 +646,29 @@
 						{ "name": "index", "type": "i32" },
 						{ "name": "warhead_type", "type": "MissileWarhead" }
 					]
+				},
+				"missilelauncher_set_fuelload": {
+					"args": [
+						{ "name": "index", "type": "i32" },
+						{ "name": "load", "type": "f32" }
+					]
+				},
+				"missilelauncher_get_enginetype": {
+					"results": [
+						{ "name": "value", "type": "MissileEngine" }
+					]
+				},
+				"missilelauncher_get_warheadtype": {
+					"results": [
+						{ "name": "value", "type": "MissileWarhead" }
+					]
+				},
+				"missilelauncher_get_fuelload": {
+					"results": [
+						{ "name": "value", "type": "f32" }
+					]
+				},
+				"warhead_arm": {
 				}
 			}
 		},
@@ -655,7 +678,13 @@
 				"sharedmemory_set_readaddress": {
 					"args": [
 						{ "name": "addr", "type": "_MainState" },
-						{ "name": "len", "type": "i32" }
+						{ "name": "size", "type": "i32" }
+					]
+				},
+				"read_quickstate": {
+					"args": [
+						{ "name": "addr", "type": "_MainState" },
+						{ "name": "size", "type": "i32" }
 					]
 				},
 				"cpu_get_fuel": {
@@ -664,9 +693,21 @@
 					]
 				},
 				"radar_get_contact_list": {
+					"deprecated": true,
 					"args": [
 						{ "name": "dest", "type": "RadarContactInfo", "count": "destCount" },
 						{ "name": "destCount", "type": "i32" }
+					],
+					"results": [
+						{ "name": "count", "type": "i32" }
+					]
+				},
+				"radar_get_contact_list2": {
+					"deprecated": true,
+					"args": [
+						{ "name": "dest", "type": "RadarContactInfo", "count": "destCount" },
+						{ "name": "destCount", "type": "i32" },
+						{ "name": "itemSize", "type": "i32" }
 					],
 					"results": [
 						{ "name": "count", "type": "i32" }

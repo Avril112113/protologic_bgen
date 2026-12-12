@@ -358,3 +358,53 @@ export function missilelauncher_set_warheadtype(index: i32, warhead_type: i32): 
 	return _internal_missilelauncher_set_warheadtype(index, warhead_type.data);
 }
 
+// @ts-ignore
+@external("protologic", "missilelauncher_set_fuelload")
+declare function _internal_missilelauncher_set_fuelload(index: i32, load: f32): void;
+
+/**
+ */
+export function missilelauncher_set_fuelload(index: i32, load: f32): void {
+	return _internal_missilelauncher_set_fuelload(index, load);
+}
+
+// @ts-ignore
+@external("protologic", "missilelauncher_get_enginetype")
+declare function _internal_missilelauncher_get_enginetype(): i32;
+
+/**
+ */
+export function missilelauncher_get_enginetype(): i32 {
+	return _internal_missilelauncher_get_enginetype();
+}
+
+// @ts-ignore
+@external("protologic", "missilelauncher_get_warheadtype")
+declare function _internal_missilelauncher_get_warheadtype(): i32;
+
+/**
+ */
+export function missilelauncher_get_warheadtype(): i32 {
+	return _internal_missilelauncher_get_warheadtype();
+}
+
+// @ts-ignore
+@external("protologic", "missilelauncher_get_fuelload")
+declare function _internal_missilelauncher_get_fuelload(): f32;
+
+/**
+ */
+export function missilelauncher_get_fuelload(): f32 {
+	return _internal_missilelauncher_get_fuelload();
+}
+
+// @ts-ignore
+@external("protologic", "warhead_arm")
+declare function _internal_warhead_arm(): void;
+
+/**
+ */
+export function warhead_arm(): void {
+	return _internal_warhead_arm();
+}
+

@@ -44,6 +44,8 @@ CONVERT_WORDS = [
     "noise",
     "emission",
     "power",
+    "quick",
+    "state",
 ]
 
 def convert_name(name: str) -> str:

@@ -149,4 +149,24 @@ public static partial class Actions {
     [LibraryImport("protologic", EntryPoint = "missilelauncher_set_warheadtype")]
 	public static partial void MissileLauncherSetWarheadType(int index, MissileWarhead warhead_type);
 
+	[WasmImportLinkage]
+    [LibraryImport("protologic", EntryPoint = "missilelauncher_set_fuelload")]
+	public static partial void MissileLauncherSetFuelLoad(int index, float load);
+
+	[WasmImportLinkage]
+    [LibraryImport("protologic", EntryPoint = "missilelauncher_get_enginetype")]
+	public static partial int MissileLauncherGetEngineType();
+
+	[WasmImportLinkage]
+    [LibraryImport("protologic", EntryPoint = "missilelauncher_get_warheadtype")]
+	public static partial int MissileLauncherGetWarheadType();
+
+	[WasmImportLinkage]
+    [LibraryImport("protologic", EntryPoint = "missilelauncher_get_fuelload")]
+	public static partial float MissileLauncherGetFuelLoad();
+
+	[WasmImportLinkage]
+    [LibraryImport("protologic", EntryPoint = "warhead_arm")]
+	public static partial void WarheadArm();
+
 }
