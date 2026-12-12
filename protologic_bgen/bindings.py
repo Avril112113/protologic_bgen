@@ -10,6 +10,7 @@ class BindingsDef:
 	description: str = ""
 	count: str | None = None
 	offset: int|None = None
+	readonly: bool|None = None
 
 	def __init__(self, bindings: "Bindings"):
 		self._bindings = bindings
@@ -29,6 +30,7 @@ class BindingsDef:
 		self.description = data.get("description", self.description)
 		self.count = data.get("count", self.count)
 		self.offset = data.get("offset", self.offset)
+		self.readonly = data.get("readonly", self.readonly)
 		return self
 
 

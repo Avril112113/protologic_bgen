@@ -3,13 +3,12 @@
 
 using System;
 using System.Runtime.InteropServices;
-using System.Runtime.CompilerServices;
 
 namespace ProtoLogic.Bindings;
 
 
 /// All functions related to "doing" stuff.
-public static class Actions {
+public static partial class Actions {
 	[WasmImportLinkage]
     [DllImport("protologic", EntryPoint = "ship_self_destruct")]
 	public static extern void ShipSelfDestruct();

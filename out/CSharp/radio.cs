@@ -3,15 +3,14 @@
 
 using System;
 using System.Runtime.InteropServices;
-using System.Runtime.CompilerServices;
 
 namespace ProtoLogic.Bindings;
 
 
-public static class Radio {
+public static partial class Radio {
 	[WasmImportLinkage]
     [DllImport("protologic", EntryPoint = "set_radio_rx_buffer")]
-	public static extern void SetRadioRxBuffer(Span<uint> addr, int len);
+	public static extern void SetRadioRxBuffer(ref RadarContactInfo addr, int len);
 
 	[WasmImportLinkage]
     [DllImport("protologic", EntryPoint = "radio_tx")]

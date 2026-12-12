@@ -6,7 +6,6 @@ from utils import convert_name
 
 using System;
 using System.Runtime.InteropServices;
-using System.Runtime.CompilerServices;
 
 namespace ProtoLogic.Bindings;
 
@@ -14,7 +13,7 @@ namespace ProtoLogic.Bindings;
 @[ if group.description ]@
 @( desc2comment(group.description, "/// ") )
 @[ end if ]@
-public static class @(convert_name(group.name)) {
+public static partial class @(convert_name(group.name)) {
 @	@[ for function in group ]@
 	[WasmImportLinkage]
     [DllImport("@(group.module)", EntryPoint = "@(function.name)")]
@@ -26,8 +25,10 @@ public static class @(convert_name(group.name)) {
 @	@[ for i in range(len(function.args)) ]@
 @	@{ arg = function.args[i] }@
 @	@( ", " if i > 0 else "" )@
-@	@[ if arg.count ]@
-@	Span<@(retype(arg))>@
+@	@[ if arg.count and arg.readonly ]@
+@	in @(retype(arg))@
+@	@[ elif arg.count ]@
+@	ref @(retype(arg))@
 @	@[ else ]@
 @	@("ref " if not isinstance(arg.type, WasmType) else "")@(retype(arg))@
 @	@[ end if ]@

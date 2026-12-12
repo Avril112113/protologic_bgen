@@ -471,7 +471,7 @@
 			"functions": {
 				"set_radio_rx_buffer": {
 					"args": [
-						{ "name": "addr", "type": "u32", "count": "len" },
+						{ "name": "addr", "type": "RadarContactInfo", "count": "len" },
 						{ "name": "len", "type": "i32" }
 					]
 				},
@@ -485,6 +485,20 @@
 					"args": [
 						{ "name": "filter", "type": "u64" },
 						{ "name": "mask", "type": "u64" }
+					]
+				}
+			}
+		},
+		"debug": {
+			"module": "protologic",
+			"functions": {
+				"debug_log_data": {
+					"args": [
+						{ "name": "namePtr", "type": "u8", "count": "nameLen", "readonly": true },
+						{ "name": "nameLen", "type": "i32" },
+						{ "name": "colPtr", "type": "u8", "count": "colLen", "readonly": true },
+						{ "name": "colLen", "type": "i32" },
+						{ "name": "value", "type": "f32" }
 					]
 				}
 			}

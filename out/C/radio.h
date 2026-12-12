@@ -5,12 +5,13 @@
 #pragma once
 
 #include "_import.h"
+#include "RadarContactInfo.h"
 
 
 // radio.h
 
 
-WASM_IMPORT("protologic", "set_radio_rx_buffer", set_radio_rx_buffer, void, uint32_t addr[], int32_t len);
+WASM_IMPORT("protologic", "set_radio_rx_buffer", set_radio_rx_buffer, void, RadarContactInfo addr[], int32_t len);
 
 WASM_IMPORT("protologic", "radio_tx", radio_tx, void, uint64_t message, float range);
 

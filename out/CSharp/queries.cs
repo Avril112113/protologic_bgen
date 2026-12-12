@@ -3,12 +3,11 @@
 
 using System;
 using System.Runtime.InteropServices;
-using System.Runtime.CompilerServices;
 
 namespace ProtoLogic.Bindings;
 
 
-public static class Queries {
+public static partial class Queries {
 	[WasmImportLinkage]
     [DllImport("protologic", EntryPoint = "sharedmemory_set_readaddress")]
 	public static extern void SharedMemorySetReadAddress(ref _MainState addr, int len);
@@ -19,6 +18,6 @@ public static class Queries {
 
 	[WasmImportLinkage]
     [DllImport("protologic", EntryPoint = "radar_get_contact_list")]
-	public static extern int RadarGetContactList(Span<RadarContactInfo> dest, int destCount);
+	public static extern int RadarGetContactList(ref RadarContactInfo dest, int destCount);
 
 }

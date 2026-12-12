@@ -3,12 +3,11 @@
 
 using System;
 using System.Runtime.InteropServices;
-using System.Runtime.CompilerServices;
 
 namespace ProtoLogic.Bindings;
 
 
-public static class Constants {
+public static partial class Constants {
 	[WasmImportLinkage]
     [DllImport("protologic", EntryPoint = "const_get_tickseconds")]
 	private static extern float ConstGetTickSeconds();
