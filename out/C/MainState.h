@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include "_MainState.h"
-#include "queries.h"
+#include "quickstate.h"
 #include "PackedVector3.h"
 #include "PackedQuaternion.h"
 

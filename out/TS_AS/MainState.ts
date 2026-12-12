@@ -2,7 +2,7 @@
 // VERSION 0.4.0 //
 
 import {_MainState} from "./_MainState";
-import {sharedmemory_set_readaddress} from "./queries";
+import {sharedmemory_set_readaddress} from "./quickstate";
 import {PackedVector3} from "./PackedVector3";
 import {PackedQuaternion} from "./PackedQuaternion";
 

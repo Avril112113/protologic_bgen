@@ -464,8 +464,8 @@
 				}
 			}
 		},
-		"actions": {
-			"description": "All functions related to \"doing\" stuff.",
+		"Vehicle": {
+			"description": "Functions for making the vehicle do something, like movement, warhead arming or self destruction.",
 			"module": "protologic",
 			"functions": {
 				"ship_self_destruct": {
@@ -488,6 +488,14 @@
 						{ "name": "state", "type": "i32" }
 					]
 				},
+				"warhead_arm": {
+				}
+			}
+		},
+		"radar": {
+			"description": "Used to communicate between Ships and Missiles.",
+			"module": "protologic",
+			"functions": {
 				"radar_set_angle": {
 					"args": [
 						{ "name": "angle", "type": "f32" }
@@ -505,6 +513,33 @@
 				},
 				"radar_trigger": {
 				},
+
+				"radar_get_contact_list": {
+					"deprecated": true,
+					"args": [
+						{ "name": "dest", "type": "RadarContactInfo", "count": "destCount" },
+						{ "name": "destCount", "type": "i32" }
+					],
+					"results": [
+						{ "name": "count", "type": "i32" }
+					]
+				},
+				"radar_get_contact_list2": {
+					"args": [
+						{ "name": "dest", "type": "RadarContactInfo", "count": "destCount" },
+						{ "name": "destCount", "type": "i32" },
+						{ "name": "itemSize", "type": "i32" }
+					],
+					"results": [
+						{ "name": "count", "type": "i32" }
+					]
+				}
+			}
+		},
+		"weapons": {
+			"description": "Control the individual weapons on this vehicle.",
+			"module": "protologic",
+			"functions": {
 				"gun0_set_bearing": {
 					"args": [
 						{ "name": "bearing", "type": "f32" }
@@ -593,43 +628,6 @@
 						{ "name": "ammo", "type": "AmmoType" }
 					]
 				},
-				"debug_shape_sphere_create": {
-					"args": [
-						{ "name": "x", "type": "f32" },
-						{ "name": "y", "type": "f32" },
-						{ "name": "z", "type": "f32" },
-						{ "name": "radius", "type": "f32" },
-						{ "name": "r", "type": "f32" },
-						{ "name": "g", "type": "f32" },
-						{ "name": "b", "type": "f32" }
-					],
-					"results": [
-						{ "name": "id", "type": "i32" }
-					]
-				},
-				"debug_shape_line_create": {
-					"args": [
-						{ "name": "x1", "type": "f32" },
-						{ "name": "y1", "type": "f32" },
-						{ "name": "z1", "type": "f32" },
-						{ "name": "x2", "type": "f32" },
-						{ "name": "y2", "type": "f32" },
-						{ "name": "z2", "type": "f32" },
-						{ "name": "r", "type": "f32" },
-						{ "name": "g", "type": "f32" },
-						{ "name": "b", "type": "f32" }
-					],
-					"results": [
-						{ "name": "id", "type": "i32" }
-					]
-				},
-				"debug_shape_destroy": {
-					"args": [
-						{ "name": "id", "type": "i32" }
-					]
-				},
-				"debug_pause": {
-				},
 				"missilelauncher_trigger": {
 					"args": [
 						{ "name": "index", "type": "i32" }
@@ -667,12 +665,10 @@
 					"results": [
 						{ "name": "value", "type": "f32" }
 					]
-				},
-				"warhead_arm": {
 				}
 			}
 		},
-		"queries": {
+		"quickstate": {
 			"module": "protologic",
 			"functions": {
 				"sharedmemory_set_readaddress": {
@@ -685,31 +681,6 @@
 					"args": [
 						{ "name": "addr", "type": "_MainState" },
 						{ "name": "size", "type": "i32" }
-					]
-				},
-				"cpu_get_fuel": {
-					"results": [
-						{ "name": "fuel", "type": "i64" }
-					]
-				},
-				"radar_get_contact_list": {
-					"deprecated": true,
-					"args": [
-						{ "name": "dest", "type": "RadarContactInfo", "count": "destCount" },
-						{ "name": "destCount", "type": "i32" }
-					],
-					"results": [
-						{ "name": "count", "type": "i32" }
-					]
-				},
-				"radar_get_contact_list2": {
-					"args": [
-						{ "name": "dest", "type": "RadarContactInfo", "count": "destCount" },
-						{ "name": "destCount", "type": "i32" },
-						{ "name": "itemSize", "type": "i32" }
-					],
-					"results": [
-						{ "name": "count", "type": "i32" }
 					]
 				}
 			}
@@ -743,6 +714,11 @@
 		"debug": {
 			"module": "protologic",
 			"functions": {
+				"cpu_get_fuel": {
+					"results": [
+						{ "name": "fuel", "type": "i64" }
+					]
+				},
 				"debug_log_data": {
 					"args": [
 						{ "name": "namePtr", "type": "u8", "count": "nameLen", "readonly": true },
@@ -751,6 +727,43 @@
 						{ "name": "colLen", "type": "i32" },
 						{ "name": "value", "type": "f32" }
 					]
+				},
+				"debug_shape_sphere_create": {
+					"args": [
+						{ "name": "x", "type": "f32" },
+						{ "name": "y", "type": "f32" },
+						{ "name": "z", "type": "f32" },
+						{ "name": "radius", "type": "f32" },
+						{ "name": "r", "type": "f32" },
+						{ "name": "g", "type": "f32" },
+						{ "name": "b", "type": "f32" }
+					],
+					"results": [
+						{ "name": "id", "type": "i32" }
+					]
+				},
+				"debug_shape_line_create": {
+					"args": [
+						{ "name": "x1", "type": "f32" },
+						{ "name": "y1", "type": "f32" },
+						{ "name": "z1", "type": "f32" },
+						{ "name": "x2", "type": "f32" },
+						{ "name": "y2", "type": "f32" },
+						{ "name": "z2", "type": "f32" },
+						{ "name": "r", "type": "f32" },
+						{ "name": "g", "type": "f32" },
+						{ "name": "b", "type": "f32" }
+					],
+					"results": [
+						{ "name": "id", "type": "i32" }
+					]
+				},
+				"debug_shape_destroy": {
+					"args": [
+						{ "name": "id", "type": "i32" }
+					]
+				},
+				"debug_pause": {
 				}
 			}
 		},
