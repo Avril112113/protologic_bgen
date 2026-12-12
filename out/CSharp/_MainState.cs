@@ -1,6 +1,7 @@
 // DO NOT MODIFY, THIS FILE IS GENERATED //
 // VERSION 0.4.0 //
 
+using System.Numerics;
 using System.Runtime.InteropServices;
 
 namespace ProtoLogic.Bindings;
@@ -8,10 +9,10 @@ namespace ProtoLogic.Bindings;
 
 [StructLayout(LayoutKind.Explicit, Size = 692)]
 public readonly partial record struct _MainState {
-	[FieldOffset(0)] public readonly PackedVector3 Position;
-	[FieldOffset(12)] public readonly PackedVector3 Velocity;
-	[FieldOffset(24)] public readonly PackedQuaternion Orientation;
-	[FieldOffset(40)] public readonly PackedVector3 AngularVelocity;
+	[FieldOffset(0)] public readonly Vector3 Position;
+	[FieldOffset(12)] public readonly Vector3 Velocity;
+	[FieldOffset(24)] public readonly Quaternion Orientation;
+	[FieldOffset(40)] public readonly Vector3 AngularVelocity;
 	[FieldOffset(52)] public readonly int RadarContactCount;
 	[FieldOffset(56)] public readonly float GunBearing0;
 	[FieldOffset(60)] public readonly float GunBearing1;

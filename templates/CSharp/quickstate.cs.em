@@ -1,6 +1,7 @@
 // DO NOT MODIFY, THIS FILE IS GENERATED //
 // VERSION @(bindings.version) //
 
+using System.Numerics;
 using System.Runtime.CompilerServices;
 
 namespace ProtoLogic.Bindings;

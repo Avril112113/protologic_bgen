@@ -15,6 +15,9 @@
 		"f32": "float",
 		"f64": "double",
 
-		"v128": "Vector128<byte>"
+		"v128": "Vector128<byte>",
+
+		"PackedQuaternion": "Quaternion",
+		"PackedVector3": "Vector3"
 	}
 }

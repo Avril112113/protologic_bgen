@@ -1,6 +1,11 @@
+@{
+if struct.name in ("PackedQuaternion", "PackedVector3"):
+	skip()
+}@
 // DO NOT MODIFY, THIS FILE IS GENERATED //
 // VERSION @(bindings.version) //
 
+using System.Numerics;
 using System.Runtime.InteropServices;
 
 namespace ProtoLogic.Bindings;

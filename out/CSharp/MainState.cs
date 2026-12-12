@@ -1,6 +1,7 @@
 // DO NOT MODIFY, THIS FILE IS GENERATED //
 // VERSION 0.4.0 //
 
+using System.Numerics;
 using System.Runtime.CompilerServices;
 
 namespace ProtoLogic.Bindings;
@@ -13,10 +14,10 @@ public static class MainState {
 		Queries.SharedMemorySetReadAddress(ref _data, Unsafe.SizeOf<_MainState>());
 	}
 
-	public static PackedVector3 Position => _data.Position;
-	public static PackedVector3 Velocity => _data.Velocity;
-	public static PackedQuaternion Orientation => _data.Orientation;
-	public static PackedVector3 AngularVelocity => _data.AngularVelocity;
+	public static Vector3 Position => _data.Position;
+	public static Vector3 Velocity => _data.Velocity;
+	public static Quaternion Orientation => _data.Orientation;
+	public static Vector3 AngularVelocity => _data.AngularVelocity;
 	public static int RadarContactCount => _data.RadarContactCount;
 	public static float GunBearing0 => _data.GunBearing0;
 	public static float GunBearing1 => _data.GunBearing1;

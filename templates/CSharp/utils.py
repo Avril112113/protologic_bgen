@@ -32,7 +32,18 @@ CONVERT_WORDS = [
     "armour",
     "piercing",
     "warhead",
-    "type"
+    "type",
+    "explosion",
+    "exponent",
+    "radio",
+    "receive",
+    "queue",
+    "size",
+    "missile",
+    "background",
+    "noise",
+    "emission",
+    "power",
 ]
 
 def convert_name(name: str) -> str:

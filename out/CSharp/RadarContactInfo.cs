@@ -1,6 +1,7 @@
 // DO NOT MODIFY, THIS FILE IS GENERATED //
 // VERSION 0.4.0 //
 
+using System.Numerics;
 using System.Runtime.InteropServices;
 
 namespace ProtoLogic.Bindings;
