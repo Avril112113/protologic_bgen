@@ -20,6 +20,16 @@ WASM_IMPORT("protologic", "const_get_spaceshipfuelconsumption", const_get_spaces
 
 WASM_IMPORT("protologic", "const_get_spaceshipfuelcapacity", const_get_spaceshipfuelcapacity, float);
 
+WASM_IMPORT("protologic", "const_get_shipbasemass", const_get_shipbasemass, float);
+
+WASM_IMPORT("protologic", "const_get_shipwheeltorque", const_get_shipwheeltorque, float);
+
+WASM_IMPORT("protologic", "const_get_shipradius", const_get_shipradius, float);
+
+WASM_IMPORT("protologic", "const_get_shippertickcpufuel", const_get_shippertickcpufuel, int64_t);
+
+WASM_IMPORT("protologic", "const_get_wasmmemorylimit", const_get_wasmmemorylimit, int64_t);
+
 WASM_IMPORT("protologic", "const_get_turretminelevation", const_get_turretminelevation, float);
 
 WASM_IMPORT("protologic", "const_get_turretmaxelevation", const_get_turretmaxelevation, float);
@@ -38,9 +48,9 @@ WASM_IMPORT("protologic", "const_get_turretrefiretime", const_get_turretrefireti
 
 WASM_IMPORT("protologic", "const_get_turretreloadtime", const_get_turretreloadtime, float);
 
-WASM_IMPORT("protologic", "const_get_turretmagazinecapacityarmourpiercing", const_get_turretmagazinecapacityarmourpiercing, float);
+WASM_IMPORT("protologic", "const_get_turretmagazinecapacityarmourpiercing", const_get_turretmagazinecapacityarmourpiercing, int32_t);
 
-WASM_IMPORT("protologic", "const_get_turretmagazinecapacityflak", const_get_turretmagazinecapacityflak, float);
+WASM_IMPORT("protologic", "const_get_turretmagazinecapacityflak", const_get_turretmagazinecapacityflak, int32_t);
 
 WASM_IMPORT("protologic", "const_get_flakshelldamage", const_get_flakshelldamage, float);
 
@@ -52,21 +62,7 @@ WASM_IMPORT("protologic", "const_get_shipradarminangle", const_get_shipradarmina
 
 WASM_IMPORT("protologic", "const_get_shipradarmaxangle", const_get_shipradarmaxangle, float);
 
-WASM_IMPORT("protologic", "const_get_shipbasemass", const_get_shipbasemass, float);
-
-WASM_IMPORT("protologic", "const_get_shipwheeltorque", const_get_shipwheeltorque, float);
-
-WASM_IMPORT("protologic", "const_get_shipradius", const_get_shipradius, float);
-
-WASM_IMPORT("protologic", "const_get_shipmaxcpufuel", const_get_shipmaxcpufuel, int64_t);
-
-WASM_IMPORT("protologic", "const_get_shipmincpufuel", const_get_shipmincpufuel, int64_t);
-
-WASM_IMPORT("protologic", "const_get_shippertickcpufuel", const_get_shippertickcpufuel, int64_t);
-
-WASM_IMPORT("protologic", "const_get_wasmmemorylimit", const_get_wasmmemorylimit, int64_t);
-
 WASM_IMPORT("protologic", "const_get_shipmissilelaunchercount", const_get_shipmissilelaunchercount, int32_t);
 
-WASM_IMPORT("protologic", "const_get_shipmissilelauncherreloadtime", const_get_shipmissilelauncherreloadtime, int32_t);
+WASM_IMPORT("protologic", "const_get_shipmissilelauncherreloadtime", const_get_shipmissilelauncherreloadtime, float);
 

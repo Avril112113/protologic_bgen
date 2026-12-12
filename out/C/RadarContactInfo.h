@@ -11,7 +11,7 @@
 // RadarContactInfo.h
 // Contact info.
 
-#define RadarContactInfo_SIZE 44
+#define RadarContactInfo_SIZE 32
 typedef volatile uint8_t RadarContactInfo;
 
 inline void RadarContactInfo_get_id(RadarContactInfo* ptr, int64_t* dest) {
@@ -33,7 +33,7 @@ inline int32_t RadarContactInfo_get_type_ret(RadarContactInfo* ptr) {
 }
 
 inline void RadarContactInfo_get_signal_strength(RadarContactInfo* ptr, float* dest) {
-	memcpy(dest, ((uint8_t*)ptr) + 16, sizeof(float));
+	memcpy(dest, ((uint8_t*)ptr) + 12, sizeof(float));
 }
 inline float RadarContactInfo_get_signal_strength_ret(RadarContactInfo* ptr) {
 	float tmp;
@@ -42,7 +42,7 @@ inline float RadarContactInfo_get_signal_strength_ret(RadarContactInfo* ptr) {
 }
 
 inline void RadarContactInfo_get_x(RadarContactInfo* ptr, float* dest) {
-	memcpy(dest, ((uint8_t*)ptr) + 24, sizeof(float));
+	memcpy(dest, ((uint8_t*)ptr) + 16, sizeof(float));
 }
 inline float RadarContactInfo_get_x_ret(RadarContactInfo* ptr) {
 	float tmp;
@@ -51,7 +51,7 @@ inline float RadarContactInfo_get_x_ret(RadarContactInfo* ptr) {
 }
 
 inline void RadarContactInfo_get_y(RadarContactInfo* ptr, float* dest) {
-	memcpy(dest, ((uint8_t*)ptr) + 32, sizeof(float));
+	memcpy(dest, ((uint8_t*)ptr) + 20, sizeof(float));
 }
 inline float RadarContactInfo_get_y_ret(RadarContactInfo* ptr) {
 	float tmp;
@@ -60,7 +60,7 @@ inline float RadarContactInfo_get_y_ret(RadarContactInfo* ptr) {
 }
 
 inline void RadarContactInfo_get_z(RadarContactInfo* ptr, float* dest) {
-	memcpy(dest, ((uint8_t*)ptr) + 40, sizeof(float));
+	memcpy(dest, ((uint8_t*)ptr) + 24, sizeof(float));
 }
 inline float RadarContactInfo_get_z_ret(RadarContactInfo* ptr) {
 	float tmp;

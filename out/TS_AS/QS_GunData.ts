@@ -20,31 +20,31 @@ export class QS_GunData {
 	}
 
 	get bearing(): f32 {
-		return load<f32>(changetype<usize>(this._data) + this._offset, 0);
+		return load<f32>(changetype<usize>(this._data) + this._offset, 0, 1);
 	}
 
 	get elevation(): f32 {
-		return load<f32>(changetype<usize>(this._data) + this._offset, 96);
+		return load<f32>(changetype<usize>(this._data) + this._offset, 96, 1);
 	}
 
 	get refire_time(): f32 {
-		return load<f32>(changetype<usize>(this._data) + this._offset, 188);
+		return load<f32>(changetype<usize>(this._data) + this._offset, 188, 1);
 	}
 
 	get reload_time(): f32 {
-		return load<f32>(changetype<usize>(this._data) + this._offset, 280);
+		return load<f32>(changetype<usize>(this._data) + this._offset, 280, 1);
 	}
 
 	get magazine_capacity(): u16 {
-		return load<u16>(changetype<usize>(this._data) + this._offset, 372);
+		return load<u16>(changetype<usize>(this._data) + this._offset, 372, 1);
 	}
 
 	get magazine_remaining(): u16 {
-		return load<u16>(changetype<usize>(this._data) + this._offset, 418);
+		return load<u16>(changetype<usize>(this._data) + this._offset, 418, 1);
 	}
 
 	get ammo_type(): i32 {
-		return load<i32>(changetype<usize>(this._data) + this._offset, 464);
+		return load<i32>(changetype<usize>(this._data) + this._offset, 464, 1);
 	}
 
 }

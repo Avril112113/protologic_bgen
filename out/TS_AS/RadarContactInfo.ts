@@ -6,7 +6,7 @@
  * Contact info.
  */
 export class RadarContactInfo {
-	static get DATA_SIZE(): i32 { return 44; };
+	static get DATA_SIZE(): i32 { return 32; };
 
     protected _data: StaticArray<u8>;
 	protected _offset: usize;
@@ -21,27 +21,27 @@ export class RadarContactInfo {
 	}
 
 	get id(): i64 {
-		return load<i64>(changetype<usize>(this._data) + this._offset, 0);
+		return load<i64>(changetype<usize>(this._data) + this._offset, 0, 1);
 	}
 
 	get type(): i32 {
-		return load<i32>(changetype<usize>(this._data) + this._offset, 8);
+		return load<i32>(changetype<usize>(this._data) + this._offset, 8, 1);
 	}
 
 	get signal_strength(): f32 {
-		return load<f32>(changetype<usize>(this._data) + this._offset, 16);
+		return load<f32>(changetype<usize>(this._data) + this._offset, 12, 1);
 	}
 
 	get x(): f32 {
-		return load<f32>(changetype<usize>(this._data) + this._offset, 24);
+		return load<f32>(changetype<usize>(this._data) + this._offset, 16, 1);
 	}
 
 	get y(): f32 {
-		return load<f32>(changetype<usize>(this._data) + this._offset, 32);
+		return load<f32>(changetype<usize>(this._data) + this._offset, 20, 1);
 	}
 
 	get z(): f32 {
-		return load<f32>(changetype<usize>(this._data) + this._offset, 40);
+		return load<f32>(changetype<usize>(this._data) + this._offset, 24, 1);
 	}
 
 }

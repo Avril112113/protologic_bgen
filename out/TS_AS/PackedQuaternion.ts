@@ -20,19 +20,19 @@ export class PackedQuaternion {
 	}
 
 	get x(): f32 {
-		return load<f32>(changetype<usize>(this._data) + this._offset, 0);
+		return load<f32>(changetype<usize>(this._data) + this._offset, 0, 1);
 	}
 
 	get y(): f32 {
-		return load<f32>(changetype<usize>(this._data) + this._offset, 4);
+		return load<f32>(changetype<usize>(this._data) + this._offset, 4, 1);
 	}
 
 	get z(): f32 {
-		return load<f32>(changetype<usize>(this._data) + this._offset, 8);
+		return load<f32>(changetype<usize>(this._data) + this._offset, 8, 1);
 	}
 
 	get w(): f32 {
-		return load<f32>(changetype<usize>(this._data) + this._offset, 12);
+		return load<f32>(changetype<usize>(this._data) + this._offset, 12, 1);
 	}
 
 }

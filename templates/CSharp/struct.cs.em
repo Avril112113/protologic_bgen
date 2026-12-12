@@ -1,0 +1,20 @@
+// DO NOT MODIFY, THIS FILE IS GENERATED //
+// VERSION @(bindings.version) //
+
+using System.Runtime.InteropServices;
+
+namespace ProtoLogic.Bindings;
+
+
+@[ if struct.deprecated ]@
+/// @deprecated
+@[ end if ]@
+@[ if struct.description ]@
+@( desc2comment(struct.description, "/// ") )
+@[ end if ]@
+[StructLayout(LayoutKind.Explicit, Size = @(struct.size))]
+public readonly struct @(struct.name) {
+@	@[ for field in struct.fields.values() ]@
+	[FieldOffset(@(field.offset))] public readonly @(retype(field.type)) @(field.name);
+@	@[ end for ]@
+}

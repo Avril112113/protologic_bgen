@@ -57,6 +57,56 @@ export function const_get_spaceshipfuelcapacity(): f32 {
 }
 
 // @ts-ignore
+@external("protologic", "const_get_shipbasemass")
+declare function _internal_const_get_shipbasemass(): f32;
+
+/**
+ */
+export function const_get_shipbasemass(): f32 {
+	return _internal_const_get_shipbasemass();
+}
+
+// @ts-ignore
+@external("protologic", "const_get_shipwheeltorque")
+declare function _internal_const_get_shipwheeltorque(): f32;
+
+/**
+ */
+export function const_get_shipwheeltorque(): f32 {
+	return _internal_const_get_shipwheeltorque();
+}
+
+// @ts-ignore
+@external("protologic", "const_get_shipradius")
+declare function _internal_const_get_shipradius(): f32;
+
+/**
+ */
+export function const_get_shipradius(): f32 {
+	return _internal_const_get_shipradius();
+}
+
+// @ts-ignore
+@external("protologic", "const_get_shippertickcpufuel")
+declare function _internal_const_get_shippertickcpufuel(): i64;
+
+/**
+ */
+export function const_get_shippertickcpufuel(): i64 {
+	return _internal_const_get_shippertickcpufuel();
+}
+
+// @ts-ignore
+@external("protologic", "const_get_wasmmemorylimit")
+declare function _internal_const_get_wasmmemorylimit(): i64;
+
+/**
+ */
+export function const_get_wasmmemorylimit(): i64 {
+	return _internal_const_get_wasmmemorylimit();
+}
+
+// @ts-ignore
 @external("protologic", "const_get_turretminelevation")
 declare function _internal_const_get_turretminelevation(): f32;
 
@@ -148,21 +198,21 @@ export function const_get_turretreloadtime(): f32 {
 
 // @ts-ignore
 @external("protologic", "const_get_turretmagazinecapacityarmourpiercing")
-declare function _internal_const_get_turretmagazinecapacityarmourpiercing(): f32;
+declare function _internal_const_get_turretmagazinecapacityarmourpiercing(): i32;
 
 /**
  */
-export function const_get_turretmagazinecapacityarmourpiercing(): f32 {
+export function const_get_turretmagazinecapacityarmourpiercing(): i32 {
 	return _internal_const_get_turretmagazinecapacityarmourpiercing();
 }
 
 // @ts-ignore
 @external("protologic", "const_get_turretmagazinecapacityflak")
-declare function _internal_const_get_turretmagazinecapacityflak(): f32;
+declare function _internal_const_get_turretmagazinecapacityflak(): i32;
 
 /**
  */
-export function const_get_turretmagazinecapacityflak(): f32 {
+export function const_get_turretmagazinecapacityflak(): i32 {
 	return _internal_const_get_turretmagazinecapacityflak();
 }
 
@@ -217,76 +267,6 @@ export function const_get_shipradarmaxangle(): f32 {
 }
 
 // @ts-ignore
-@external("protologic", "const_get_shipbasemass")
-declare function _internal_const_get_shipbasemass(): f32;
-
-/**
- */
-export function const_get_shipbasemass(): f32 {
-	return _internal_const_get_shipbasemass();
-}
-
-// @ts-ignore
-@external("protologic", "const_get_shipwheeltorque")
-declare function _internal_const_get_shipwheeltorque(): f32;
-
-/**
- */
-export function const_get_shipwheeltorque(): f32 {
-	return _internal_const_get_shipwheeltorque();
-}
-
-// @ts-ignore
-@external("protologic", "const_get_shipradius")
-declare function _internal_const_get_shipradius(): f32;
-
-/**
- */
-export function const_get_shipradius(): f32 {
-	return _internal_const_get_shipradius();
-}
-
-// @ts-ignore
-@external("protologic", "const_get_shipmaxcpufuel")
-declare function _internal_const_get_shipmaxcpufuel(): i64;
-
-/**
- */
-export function const_get_shipmaxcpufuel(): i64 {
-	return _internal_const_get_shipmaxcpufuel();
-}
-
-// @ts-ignore
-@external("protologic", "const_get_shipmincpufuel")
-declare function _internal_const_get_shipmincpufuel(): i64;
-
-/**
- */
-export function const_get_shipmincpufuel(): i64 {
-	return _internal_const_get_shipmincpufuel();
-}
-
-// @ts-ignore
-@external("protologic", "const_get_shippertickcpufuel")
-declare function _internal_const_get_shippertickcpufuel(): i64;
-
-/**
- */
-export function const_get_shippertickcpufuel(): i64 {
-	return _internal_const_get_shippertickcpufuel();
-}
-
-// @ts-ignore
-@external("protologic", "const_get_wasmmemorylimit")
-declare function _internal_const_get_wasmmemorylimit(): i64;
-
-/**
- */
-export function const_get_wasmmemorylimit(): i64 {
-	return _internal_const_get_wasmmemorylimit();
-}
-
-// @ts-ignore
 @external("protologic", "const_get_shipmissilelaunchercount")
 declare function _internal_const_get_shipmissilelaunchercount(): i32;
 
@@ -298,11 +278,11 @@ export function const_get_shipmissilelaunchercount(): i32 {
 
 // @ts-ignore
 @external("protologic", "const_get_shipmissilelauncherreloadtime")
-declare function _internal_const_get_shipmissilelauncherreloadtime(): i32;
+declare function _internal_const_get_shipmissilelauncherreloadtime(): f32;
 
 /**
  */
-export function const_get_shipmissilelauncherreloadtime(): i32 {
+export function const_get_shipmissilelauncherreloadtime(): f32 {
 	return _internal_const_get_shipmissilelauncherreloadtime();
 }
 
