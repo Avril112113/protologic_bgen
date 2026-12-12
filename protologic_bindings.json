@@ -703,7 +703,6 @@
 					]
 				},
 				"radar_get_contact_list2": {
-					"deprecated": true,
 					"args": [
 						{ "name": "dest", "type": "RadarContactInfo", "count": "destCount" },
 						{ "name": "destCount", "type": "i32" },

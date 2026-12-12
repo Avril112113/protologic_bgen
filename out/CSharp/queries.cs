@@ -25,7 +25,6 @@ public static partial class Queries {
     [LibraryImport("protologic", EntryPoint = "radar_get_contact_list")]
 	public static partial int RadarGetContactList(ref RadarContactInfo dest, int destCount);
 
-	[Obsolete]
 	[WasmImportLinkage]
     [LibraryImport("protologic", EntryPoint = "radar_get_contact_list2")]
 	public static partial int RadarGetContactList2(ref RadarContactInfo dest, int destCount, int itemSize);
