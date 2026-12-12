@@ -9,7 +9,7 @@ namespace ProtoLogic.Bindings;
 
 public static partial class Debug {
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "debug_log_data")]
-	public static extern void DebugLogData(in byte namePtr, int nameLen, in byte colPtr, int colLen, float value);
+    [LibraryImport("protologic", EntryPoint = "debug_log_data")]
+	public static partial void DebugLogData(in byte namePtr, int nameLen, in byte colPtr, int colLen, float value);
 
 }

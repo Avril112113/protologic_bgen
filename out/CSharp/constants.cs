@@ -9,143 +9,143 @@ namespace ProtoLogic.Bindings;
 
 public static partial class Constants {
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_tickseconds")]
-	private static extern float ConstGetTickSeconds();
+    [LibraryImport("protologic", EntryPoint = "const_get_tickseconds")]
+	private static partial float ConstGetTickSeconds();
 	public static readonly float TickSeconds = ConstGetTickSeconds();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_fueldensity")]
-	private static extern float ConstGetFuelDensity();
+    [LibraryImport("protologic", EntryPoint = "const_get_fueldensity")]
+	private static partial float ConstGetFuelDensity();
 	public static readonly float FuelDensity = ConstGetFuelDensity();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_spaceshipthrust")]
-	private static extern float ConstGetSpaceShipThrust();
+    [LibraryImport("protologic", EntryPoint = "const_get_spaceshipthrust")]
+	private static partial float ConstGetSpaceShipThrust();
 	public static readonly float SpaceShipThrust = ConstGetSpaceShipThrust();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_spaceshipfuelconsumption")]
-	private static extern float ConstGetSpaceShipFuelConsumption();
+    [LibraryImport("protologic", EntryPoint = "const_get_spaceshipfuelconsumption")]
+	private static partial float ConstGetSpaceShipFuelConsumption();
 	public static readonly float SpaceShipFuelConsumption = ConstGetSpaceShipFuelConsumption();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_spaceshipfuelcapacity")]
-	private static extern float ConstGetSpaceShipFuelCapacity();
+    [LibraryImport("protologic", EntryPoint = "const_get_spaceshipfuelcapacity")]
+	private static partial float ConstGetSpaceShipFuelCapacity();
 	public static readonly float SpaceShipFuelCapacity = ConstGetSpaceShipFuelCapacity();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_shipbasemass")]
-	private static extern float ConstGetShipBaseMass();
+    [LibraryImport("protologic", EntryPoint = "const_get_shipbasemass")]
+	private static partial float ConstGetShipBaseMass();
 	public static readonly float ShipBaseMass = ConstGetShipBaseMass();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_shipwheeltorque")]
-	private static extern float ConstGetShipWheelTorque();
+    [LibraryImport("protologic", EntryPoint = "const_get_shipwheeltorque")]
+	private static partial float ConstGetShipWheelTorque();
 	public static readonly float ShipWheelTorque = ConstGetShipWheelTorque();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_shipradius")]
-	private static extern float ConstGetShipRadius();
+    [LibraryImport("protologic", EntryPoint = "const_get_shipradius")]
+	private static partial float ConstGetShipRadius();
 	public static readonly float ShipRadius = ConstGetShipRadius();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_shippertickcpufuel")]
-	private static extern long ConstGetShipPerTickCpuFuel();
+    [LibraryImport("protologic", EntryPoint = "const_get_shippertickcpufuel")]
+	private static partial long ConstGetShipPerTickCpuFuel();
 	public static readonly long ShipPerTickCpuFuel = ConstGetShipPerTickCpuFuel();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_wasmmemorylimit")]
-	private static extern long ConstGetWasmMemoryLimit();
+    [LibraryImport("protologic", EntryPoint = "const_get_wasmmemorylimit")]
+	private static partial long ConstGetWasmMemoryLimit();
 	public static readonly long WasmMemoryLimit = ConstGetWasmMemoryLimit();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_turretminelevation")]
-	private static extern float ConstGetTurretMinElevation();
+    [LibraryImport("protologic", EntryPoint = "const_get_turretminelevation")]
+	private static partial float ConstGetTurretMinElevation();
 	public static readonly float TurretMinElevation = ConstGetTurretMinElevation();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_turretmaxelevation")]
-	private static extern float ConstGetTurretMaxElevation();
+    [LibraryImport("protologic", EntryPoint = "const_get_turretmaxelevation")]
+	private static partial float ConstGetTurretMaxElevation();
 	public static readonly float TurretMaxElevation = ConstGetTurretMaxElevation();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_turretelevationspeed")]
-	private static extern float ConstGetTurretElevationSpeed();
+    [LibraryImport("protologic", EntryPoint = "const_get_turretelevationspeed")]
+	private static partial float ConstGetTurretElevationSpeed();
 	public static readonly float TurretElevationSpeed = ConstGetTurretElevationSpeed();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_turretbearingspeed")]
-	private static extern float ConstGetTurretBearingSpeed();
+    [LibraryImport("protologic", EntryPoint = "const_get_turretbearingspeed")]
+	private static partial float ConstGetTurretBearingSpeed();
 	public static readonly float TurretBearingSpeed = ConstGetTurretBearingSpeed();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_turretminfuse")]
-	private static extern float ConstGetTurretMinFuse();
+    [LibraryImport("protologic", EntryPoint = "const_get_turretminfuse")]
+	private static partial float ConstGetTurretMinFuse();
 	public static readonly float TurretMinFuse = ConstGetTurretMinFuse();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_turretmaxfuse")]
-	private static extern float ConstGetTurretMaxFuse();
+    [LibraryImport("protologic", EntryPoint = "const_get_turretmaxfuse")]
+	private static partial float ConstGetTurretMaxFuse();
 	public static readonly float TurretMaxFuse = ConstGetTurretMaxFuse();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_turretshellspeed")]
-	private static extern float ConstGetTurretShellSpeed();
+    [LibraryImport("protologic", EntryPoint = "const_get_turretshellspeed")]
+	private static partial float ConstGetTurretShellSpeed();
 	public static readonly float TurretShellSpeed = ConstGetTurretShellSpeed();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_turretrefiretime")]
-	private static extern float ConstGetTurretRefireTime();
+    [LibraryImport("protologic", EntryPoint = "const_get_turretrefiretime")]
+	private static partial float ConstGetTurretRefireTime();
 	public static readonly float TurretRefireTime = ConstGetTurretRefireTime();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_turretreloadtime")]
-	private static extern float ConstGetTurretReloadTime();
+    [LibraryImport("protologic", EntryPoint = "const_get_turretreloadtime")]
+	private static partial float ConstGetTurretReloadTime();
 	public static readonly float TurretReloadTime = ConstGetTurretReloadTime();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_turretmagazinecapacityarmourpiercing")]
-	private static extern int ConstGetTurretMagazineCapacityArmourPiercing();
+    [LibraryImport("protologic", EntryPoint = "const_get_turretmagazinecapacityarmourpiercing")]
+	private static partial int ConstGetTurretMagazineCapacityArmourPiercing();
 	public static readonly int TurretMagazineCapacityArmourPiercing = ConstGetTurretMagazineCapacityArmourPiercing();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_turretmagazinecapacityflak")]
-	private static extern int ConstGetTurretMagazineCapacityFlak();
+    [LibraryImport("protologic", EntryPoint = "const_get_turretmagazinecapacityflak")]
+	private static partial int ConstGetTurretMagazineCapacityFlak();
 	public static readonly int TurretMagazineCapacityFlak = ConstGetTurretMagazineCapacityFlak();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_flakshelldamage")]
-	private static extern float ConstGetFlakShellDamage();
+    [LibraryImport("protologic", EntryPoint = "const_get_flakshelldamage")]
+	private static partial float ConstGetFlakShellDamage();
 	public static readonly float FlakShellDamage = ConstGetFlakShellDamage();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_flakshellrange")]
-	private static extern float ConstGetFlakShellRange();
+    [LibraryImport("protologic", EntryPoint = "const_get_flakshellrange")]
+	private static partial float ConstGetFlakShellRange();
 	public static readonly float FlakShellRange = ConstGetFlakShellRange();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_apshelldamage")]
-	private static extern float ConstGetApShellDamage();
+    [LibraryImport("protologic", EntryPoint = "const_get_apshelldamage")]
+	private static partial float ConstGetApShellDamage();
 	public static readonly float ApShellDamage = ConstGetApShellDamage();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_shipradarminangle")]
-	private static extern float ConstGetShipRadarMinAngle();
+    [LibraryImport("protologic", EntryPoint = "const_get_shipradarminangle")]
+	private static partial float ConstGetShipRadarMinAngle();
 	public static readonly float ShipRadarMinAngle = ConstGetShipRadarMinAngle();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_shipradarmaxangle")]
-	private static extern float ConstGetShipRadarMaxAngle();
+    [LibraryImport("protologic", EntryPoint = "const_get_shipradarmaxangle")]
+	private static partial float ConstGetShipRadarMaxAngle();
 	public static readonly float ShipRadarMaxAngle = ConstGetShipRadarMaxAngle();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_shipmissilelaunchercount")]
-	private static extern int ConstGetShipMissileLauncherCount();
+    [LibraryImport("protologic", EntryPoint = "const_get_shipmissilelaunchercount")]
+	private static partial int ConstGetShipMissileLauncherCount();
 	public static readonly int ShipMissileLauncherCount = ConstGetShipMissileLauncherCount();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "const_get_shipmissilelauncherreloadtime")]
-	private static extern float ConstGetShipMissileLauncherReloadTime();
+    [LibraryImport("protologic", EntryPoint = "const_get_shipmissilelauncherreloadtime")]
+	private static partial float ConstGetShipMissileLauncherReloadTime();
 	public static readonly float ShipMissileLauncherReloadTime = ConstGetShipMissileLauncherReloadTime();
 
 }

@@ -7,7 +7,7 @@ namespace ProtoLogic.Bindings;
 
 
 [StructLayout(LayoutKind.Explicit, Size = 12)]
-public readonly partial struct PackedVector3 {
+public readonly partial record struct PackedVector3 {
 	[FieldOffset(0)] public readonly float x;
 	[FieldOffset(4)] public readonly float y;
 	[FieldOffset(8)] public readonly float z;

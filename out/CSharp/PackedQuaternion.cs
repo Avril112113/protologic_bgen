@@ -7,7 +7,7 @@ namespace ProtoLogic.Bindings;
 
 
 [StructLayout(LayoutKind.Explicit, Size = 16)]
-public readonly partial struct PackedQuaternion {
+public readonly partial record struct PackedQuaternion {
 	[FieldOffset(0)] public readonly float x;
 	[FieldOffset(4)] public readonly float y;
 	[FieldOffset(8)] public readonly float z;

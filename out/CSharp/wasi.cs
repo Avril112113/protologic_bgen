@@ -9,7 +9,7 @@ namespace ProtoLogic.Bindings;
 
 public static partial class Wasi {
 	[WasmImportLinkage]
-    [DllImport("wasi_snapshot_preview1", EntryPoint = "sched_yield")]
-	public static extern int SchedYield();
+    [LibraryImport("wasi_snapshot_preview1", EntryPoint = "sched_yield")]
+	public static partial int SchedYield();
 
 }

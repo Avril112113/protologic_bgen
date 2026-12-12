@@ -19,11 +19,11 @@ public static partial class @(convert_name(group.name)) {
 	[Obsolete]
 @	@[ end if ]@
 	[WasmImportLinkage]
-    [DllImport("@(group.module)", EntryPoint = "@(function.name)")]
+    [LibraryImport("@(group.module)", EntryPoint = "@(function.name)")]
 @	@[ if function.name.startswith("const_get_") ]@
-	private static extern @(retype(function.getResult(0), enum=True)) @(convert_name(function.name))(@
+	private static partial @(retype(function.getResult(0), enum=True)) @(convert_name(function.name))(@
 @	@[ else ]@
-	public static extern @(retype(function.getResult(0), enum=True)) @(convert_name(function.name))(@
+	public static partial @(retype(function.getResult(0), enum=True)) @(convert_name(function.name))(@
 @	@[ end if ]@
 @	@[ for i in range(len(function.args)) ]@
 @	@{ arg = function.args[i] }@

@@ -9,15 +9,15 @@ namespace ProtoLogic.Bindings;
 
 public static partial class Queries {
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "sharedmemory_set_readaddress")]
-	public static extern void SharedMemorySetReadAddress(ref _MainState addr, int len);
+    [LibraryImport("protologic", EntryPoint = "sharedmemory_set_readaddress")]
+	public static partial void SharedMemorySetReadAddress(ref _MainState addr, int len);
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "cpu_get_fuel")]
-	public static extern long CpuGetFuel();
+    [LibraryImport("protologic", EntryPoint = "cpu_get_fuel")]
+	public static partial long CpuGetFuel();
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "radar_get_contact_list")]
-	public static extern int RadarGetContactList(ref RadarContactInfo dest, int destCount);
+    [LibraryImport("protologic", EntryPoint = "radar_get_contact_list")]
+	public static partial int RadarGetContactList(ref RadarContactInfo dest, int destCount);
 
 }

@@ -9,15 +9,15 @@ namespace ProtoLogic.Bindings;
 
 public static partial class Radio {
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "radio_tx")]
-	public static extern void RadioTx(ulong message, float range);
+    [LibraryImport("protologic", EntryPoint = "radio_tx")]
+	public static partial void RadioTx(ulong message, float range);
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "radio_rx_filter")]
-	public static extern void RadioRxFilter(ulong filter, ulong mask);
+    [LibraryImport("protologic", EntryPoint = "radio_rx_filter")]
+	public static partial void RadioRxFilter(ulong filter, ulong mask);
 
 	[WasmImportLinkage]
-    [DllImport("protologic", EntryPoint = "radio_rx")]
-	public static extern int RadioRx(ref ulong addr, int len);
+    [LibraryImport("protologic", EntryPoint = "radio_rx")]
+	public static partial int RadioRx(ref ulong addr, int len);
 
 }

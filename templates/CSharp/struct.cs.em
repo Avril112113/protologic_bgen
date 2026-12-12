@@ -13,7 +13,7 @@ namespace ProtoLogic.Bindings;
 @( desc2comment(struct.description, "/// ") )
 @[ end if ]@
 [StructLayout(LayoutKind.Explicit, Size = @(struct.size))]
-public readonly partial struct @(struct.name) {
+public readonly partial record struct @(struct.name) {
 @	@[ for field in struct.fields.values() ]@
 	[FieldOffset(@(field.offset))] public readonly @(retype(field.type, enum=True)) @(field.name);
 @	@[ end for ]@

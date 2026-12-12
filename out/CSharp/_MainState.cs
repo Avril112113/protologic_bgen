@@ -7,7 +7,7 @@ namespace ProtoLogic.Bindings;
 
 
 [StructLayout(LayoutKind.Explicit, Size = 692)]
-public readonly partial struct _MainState {
+public readonly partial record struct _MainState {
 	[FieldOffset(0)] public readonly PackedVector3 Position;
 	[FieldOffset(12)] public readonly PackedVector3 Velocity;
 	[FieldOffset(24)] public readonly PackedQuaternion Orientation;

@@ -8,7 +8,7 @@ namespace ProtoLogic.Bindings;
 
 /// Contact info.
 [StructLayout(LayoutKind.Explicit, Size = 32)]
-public readonly partial struct RadarContactInfo {
+public readonly partial record struct RadarContactInfo {
 	[FieldOffset(0)] public readonly long id;
 	[FieldOffset(8)] public readonly EntityTypes type;
 	[FieldOffset(12)] public readonly float signal_strength;
