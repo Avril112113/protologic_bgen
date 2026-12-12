@@ -3,6 +3,7 @@ from glob import glob, iglob
 import os.path
 from fnmatch import fnmatch
 import json
+import sys
 import em
 
 from .wasm_type import WasmType
@@ -112,10 +113,18 @@ class GeneratorTemplate:
 		}
 		with open(file, "r") as f:
 			data = f.read()
-		with em.Interpreter(config=self.template_config, globals=variables, hooks=[BetterContextHook()]) as interp:
-			result = interp.expand(data, name=file, dispatcher=True)
-			if interp.error is not None:
-				exit(-1)
+
+		abs_root = os.path.abspath(self.template_root)
+		sys.path.insert(0, abs_root)
+		try:
+			with em.Interpreter(config=self.template_config, globals=variables, hooks=[BetterContextHook()]) as interp:
+				result = interp.expand(data, name=file, dispatcher=True)
+				if interp.error is not None:
+					exit(-1)
+		finally:
+			if abs_root in sys.path:
+				sys.path.remove(abs_root)
+		
 		if skip:
 			return
 		if not os.path.exists(os.path.dirname(out)):

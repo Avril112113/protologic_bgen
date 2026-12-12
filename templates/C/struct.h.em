@@ -16,7 +16,7 @@
 @( desc2comment(struct.description, "// ") )
 @[ end if ]@
 
-#define @(struct.name)_SIZE @(struct.byteCount)
+#define @(struct.name)_SIZE @(struct.size)
 typedef volatile uint8_t @(struct.name);
 
 @[ for field in struct.fields.values() ]@

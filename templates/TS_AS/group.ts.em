@@ -54,16 +54,22 @@ StaticArray<u8>@
 export function @(function.name)(@
 @[ for i in range(len(function.args)) ]@
 @{ arg = function.args[i] }@
-@(", " if i > 0 else "")@(arg.name): @(retype(arg) + ("[]" if arg.count else ""))@
+@(", " if i > 0 else "")@(arg.name): @
+@[ if arg.count and not isinstance(arg.type, WasmType) ]@
+@(retype(arg))[]@
+@[ else ]@
+@(retype(arg))@
+@[ end if ]@
 @[ end for ]@
 ): @(retype(function.getResult(0))) {
 @	@[ for i in range(len(function.args)) ]@
 @	@{ arg = function.args[i] }@
-@	@[ if arg.count ]@
+@	@[ if arg.count and not isinstance(arg.type, WasmType) ]@
 	let @(arg.name)_data = new StaticArray<u8>(@(retype(arg)).DATA_SIZE * @(arg.count));
 	for (let i = 0; i < @(arg.count); i++) {
-		@(arg.name)[i] = new RadarContactInfo(@(arg.name)_data, i*@(retype(arg)).DATA_SIZE);
+		@(arg.name)[i] = new @(retype(arg))(@(arg.name)_data, i*@(retype(arg)).DATA_SIZE);
 	}
+@	@[ elif arg.count and isinstance(arg.type, WasmType) ]@
 @	@[ end if ]@
 @	@[ end for ]@
 @	@[ if group.name == "wasi" and function.name == "sched_yield" ]@ @(call_inits())@ @[ end if ]@
@@ -72,7 +78,7 @@ export function @(function.name)(@
 @	@{ arg = function.args[i] }@
 @	@(", " if i > 0 else "")@
 @	@(arg.name)@
-@	@[ if arg.count ]@
+@	@[ if arg.count and not isinstance(arg.type, WasmType) ]@
 @	_data@
 @	@[ elif not isinstance(arg.type, WasmType) ]@
 @	.data@

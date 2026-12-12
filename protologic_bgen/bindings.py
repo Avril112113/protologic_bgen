@@ -63,8 +63,9 @@ class BindingsStruct:
 	name: str
 	description: str = ""
 	deprecated: bool = False
-	fields: OrderedDict[str, BindingsDef]
 	quickstate: BindingsQuickStateInfo|None = None
+	size: int = None
+	fields: OrderedDict[str, BindingsDef]
 	_has_updated = False
 
 	def __init__(self, bindings: "Bindings", name: str):
@@ -92,6 +93,7 @@ class BindingsStruct:
 			self.fields[field.name] = field
 		if not all(field.offset is not None for field in self.fields.values()):
 			raise ValueError(f"All fields in struct '{self.name}' must have an offset defined.")
+		self.size = data.get("size", self.byteCount)
 		return self
 
 	def getUsedStructs(self):

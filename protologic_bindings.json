@@ -3,13 +3,14 @@
 	"structs": {
 		"RadarContactInfo": {
 			"description": "Contact info.",
+			"size": 32,
 			"fields": [
 				{ "name": "id", "type": "i64", "offset": 0 },
 				{ "name": "type", "type": "i32", "offset": 8 },
-				{ "name": "signal_strength", "type": "f32", "offset": 16 },
-				{ "name": "x", "type": "f32", "offset": 24 },
-				{ "name": "y", "type": "f32", "offset": 32 },
-				{ "name": "z", "type": "f32", "offset": 40 }
+				{ "name": "signal_strength", "type": "f32", "offset": 12 },
+				{ "name": "x", "type": "f32", "offset": 16 },
+				{ "name": "y", "type": "f32", "offset": 20 },
+				{ "name": "z", "type": "f32", "offset": 24 }
 			]
 		},
 		"PackedVector3": {
@@ -138,6 +139,31 @@
 						{ "name": "capacity", "type": "f32" }
 					]
 				},
+				"const_get_shipbasemass": {
+					"results": [
+						{ "name": "mass", "type": "f32" }
+					]
+				},
+				"const_get_shipwheeltorque": {
+					"results": [
+						{ "name": "torque", "type": "f32" }
+					]
+				},
+				"const_get_shipradius": {
+					"results": [
+						{ "name": "radius", "type": "f32" }
+					]
+				},
+				"const_get_shippertickcpufuel": {
+					"results": [
+						{ "name": "cpufuel", "type": "i64" }
+					]
+				},
+				"const_get_wasmmemorylimit": {
+					"results": [
+						{ "name": "limit", "type": "i64" }
+					]
+				},
 				"const_get_turretminelevation": {
 					"results": [
 						{ "name": "min_elevation", "type": "f32" }
@@ -185,12 +211,12 @@
 				},
 				"const_get_turretmagazinecapacityarmourpiercing": {
 					"results": [
-						{ "name": "capacity_ap", "type": "f32" }
+						{ "name": "capacity_ap", "type": "i32" }
 					]
 				},
 				"const_get_turretmagazinecapacityflak": {
 					"results": [
-						{ "name": "capacity_flak", "type": "f32" }
+						{ "name": "capacity_flak", "type": "i32" }
 					]
 				},
 				"const_get_flakshelldamage": {
@@ -218,41 +244,6 @@
 						{ "name": "max_angle", "type": "f32" }
 					]
 				},
-				"const_get_shipbasemass": {
-					"results": [
-						{ "name": "mass", "type": "f32" }
-					]
-				},
-				"const_get_shipwheeltorque": {
-					"results": [
-						{ "name": "torque", "type": "f32" }
-					]
-				},
-				"const_get_shipradius": {
-					"results": [
-						{ "name": "radius", "type": "f32" }
-					]
-				},
-				"const_get_shipmaxcpufuel": {
-					"results": [
-						{ "name": "cpufuel", "type": "i64" }
-					]
-				},
-				"const_get_shipmincpufuel": {
-					"results": [
-						{ "name": "cpufuel", "type": "i64" }
-					]
-				},
-				"const_get_shippertickcpufuel": {
-					"results": [
-						{ "name": "cpufuel", "type": "i64" }
-					]
-				},
-				"const_get_wasmmemorylimit": {
-					"results": [
-						{ "name": "limit", "type": "i64" }
-					]
-				},
 				"const_get_shipmissilelaunchercount": {
 					"results": [
 						{ "name": "count", "type": "i32" }
@@ -260,7 +251,7 @@
 				},
 				"const_get_shipmissilelauncherreloadtime": {
 					"results": [
-						{ "name": "reload_time", "type": "i32" }
+						{ "name": "reload_time", "type": "f32" }
 					]
 				}
 			}
@@ -471,6 +462,29 @@
 					],
 					"results": [
 						{ "name": "count", "type": "i32" }
+					]
+				}
+			}
+		},
+		"radio": {
+			"module": "protologic",
+			"functions": {
+				"set_radio_rx_buffer": {
+					"args": [
+						{ "name": "addr", "type": "u32", "count": "len" },
+						{ "name": "len", "type": "i32" }
+					]
+				},
+				"radio_tx": {
+					"args": [
+						{ "name": "message", "type": "u64" },
+						{ "name": "range", "type": "f32" }
+					]
+				},
+				"radio_rx_filter": {
+					"args": [
+						{ "name": "filter", "type": "u64" },
+						{ "name": "mask", "type": "u64" }
 					]
 				}
 			}

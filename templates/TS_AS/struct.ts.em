@@ -14,7 +14,7 @@ import {@(depStruct.name)} from "./@(depStruct.name)";
 @[ end if ]@
  */
 export class @(struct.name) {
-	static get DATA_SIZE(): i32 { return @(struct.byteCount); };
+	static get DATA_SIZE(): i32 { return @(struct.size); };
 
     protected _data: StaticArray<u8>;
 	protected _offset: usize;
@@ -31,7 +31,7 @@ export class @(struct.name) {
 @	@[ for field in struct.fields.values() ]@
 	get @(field.name)(): @(retype(field.type)) {
 @	@	@[ if isinstance(field.type, WasmType) ]@
-		return load<@(retype(field.type))>(changetype<usize>(this._data) + this._offset, @(field.offset));
+		return load<@(retype(field.type))>(changetype<usize>(this._data) + this._offset, @(field.offset), 1);
 @	@	@[ else ]@
 		return new @(retype(field.type))(this._data, @(field.offset));
 @	@	@[ end if ]@
