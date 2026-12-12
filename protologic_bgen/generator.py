@@ -7,7 +7,7 @@ import sys
 import em
 
 from .wasm_type import WasmType
-from .bindings import Bindings, BindingsDef, BindingsStruct
+from .bindings import Bindings, BindingsDef, BindingsEnum, BindingsStruct
 
 
 def _files_to_file(files: list[str], missing_msg: str):
@@ -45,7 +45,7 @@ class BetterContextHook:
 
 
 class GeneratorTemplate:
-	_SPECIAL_FILES = [r"struct.*.em", r"group.*.em", r"quickstate.*.em"]
+	_SPECIAL_FILES = [r"enum.*.em", r"struct.*.em", r"group.*.em", r"quickstate.*.em"]
 
 	def __init__(self, bindings: Bindings, template_root: str, out_path: str):
 		self.bindings = bindings
@@ -57,6 +57,8 @@ class GeneratorTemplate:
 
 		self.template_globals = {
 			"WasmType": WasmType,
+			"BindingsStruct": BindingsStruct,
+			"BindingsEnum": BindingsEnum,
 			"bindings": self.bindings,
 			"config": self.config,
 			"desc2comment": self._template_desc2comment,
@@ -65,6 +67,7 @@ class GeneratorTemplate:
 		self.template_config = em.Configuration(useProxy=False)
 
 	def generate(self):
+		enum_file = _files_to_file(glob(os.path.join(self.template_root, "enum.*.em")), f"Missing enum file in {self.template_root}")
 		group_file = _files_to_file(glob(os.path.join(self.template_root, "group.*.em")), f"Missing group file in {self.template_root}")
 		struct_file = _files_to_file(glob(os.path.join(self.template_root, "struct.*.em")), f"Missing struct file in {self.template_root}")
 		quickstate_file = _files_to_file(glob(os.path.join(self.template_root, "quickstate.*.em")), f"Missing quickstate file in {self.template_root}")
@@ -74,6 +77,13 @@ class GeneratorTemplate:
 				iglob(os.path.join(self.template_root, "**", "*.em"), recursive=True)
 			)
 		)
+
+		if enum_file is not None:
+			for enum in self.bindings.enums.values():
+				out_file = os.path.join(self.out_path, enum.name + enum_file[enum_file.find("."):enum_file.rfind(".")])
+				self.render(enum_file, out_file, {
+					"enum": enum,
+				})
 
 		if group_file is not None:
 			for group in self.bindings.groups.values():
@@ -138,12 +148,14 @@ class GeneratorTemplate:
 			return comment
 		return comment + description.strip().replace("\n", f"\n{comment}")
 
-	def _template_retype(self, bdef: BindingsDef | BindingsStruct | WasmType | str | None, config_entry="WasmType", struct=True):
+	def _template_retype(self, bdef: BindingsDef | BindingsEnum | BindingsStruct | WasmType | str | None, config_entry="WasmType", struct=True, enum=False):
 		# noinspection PyTypedDict
 		if bdef is None:
 			return self.config[config_entry].get("NONE", "")
 		elif isinstance(bdef, WasmType):
 			bdef = bdef.name
+		elif isinstance(bdef, BindingsEnum):
+			return self.config[config_entry].get("<ENUM_PREFIX>", "") + bdef.name if enum else self._template_retype(WasmType.i32, config_entry, struct)
 		elif isinstance(bdef, BindingsStruct):
 			return self.config[config_entry].get("<STRUCT_PREFIX>", "") + bdef.name
 		elif isinstance(bdef, BindingsDef):

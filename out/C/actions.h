@@ -36,7 +36,7 @@ WASM_IMPORT("protologic", "gun0_set_fuse", gun0_set_fuse, void, float fuse);
 
 WASM_IMPORT("protologic", "gun0_trigger", gun0_trigger, void);
 
-WASM_IMPORT("protologic", "gun0_reload", gun0_reload, void, int32_t ammo);
+WASM_IMPORT("protologic", "gun0_reload", gun0_reload, void, int32_t* ammo);
 
 WASM_IMPORT("protologic", "gun1_set_bearing", gun1_set_bearing, void, float bearing);
 
@@ -46,7 +46,7 @@ WASM_IMPORT("protologic", "gun1_set_fuse", gun1_set_fuse, void, float fuse);
 
 WASM_IMPORT("protologic", "gun1_trigger", gun1_trigger, void);
 
-WASM_IMPORT("protologic", "gun1_reload", gun1_reload, void, int32_t ammo);
+WASM_IMPORT("protologic", "gun1_reload", gun1_reload, void, int32_t* ammo);
 
 WASM_IMPORT("protologic", "gun2_set_bearing", gun2_set_bearing, void, float bearing);
 
@@ -56,7 +56,7 @@ WASM_IMPORT("protologic", "gun2_set_fuse", gun2_set_fuse, void, float fuse);
 
 WASM_IMPORT("protologic", "gun2_trigger", gun2_trigger, void);
 
-WASM_IMPORT("protologic", "gun2_reload", gun2_reload, void, int32_t ammo);
+WASM_IMPORT("protologic", "gun2_reload", gun2_reload, void, int32_t* ammo);
 
 WASM_IMPORT("protologic", "gun3_set_bearing", gun3_set_bearing, void, float bearing);
 
@@ -66,7 +66,7 @@ WASM_IMPORT("protologic", "gun3_set_fuse", gun3_set_fuse, void, float fuse);
 
 WASM_IMPORT("protologic", "gun3_trigger", gun3_trigger, void);
 
-WASM_IMPORT("protologic", "gun3_reload", gun3_reload, void, int32_t ammo);
+WASM_IMPORT("protologic", "gun3_reload", gun3_reload, void, int32_t* ammo);
 
 WASM_IMPORT("protologic", "debug_shape_sphere_create", debug_shape_sphere_create, int32_t, float x, float y, float z, float radius, float r, float g, float b);
 
@@ -78,7 +78,7 @@ WASM_IMPORT("protologic", "debug_pause", debug_pause, void);
 
 WASM_IMPORT("protologic", "missilelauncher_trigger", missilelauncher_trigger, void, int32_t index);
 
-WASM_IMPORT("protologic", "missilelauncher_set_enginetype", missilelauncher_set_enginetype, void, int32_t index, int32_t engine_type);
+WASM_IMPORT("protologic", "missilelauncher_set_enginetype", missilelauncher_set_enginetype, void, int32_t index, int32_t* engine_type);
 
-WASM_IMPORT("protologic", "missilelauncher_set_warheadtype", missilelauncher_set_warheadtype, void, int32_t index, int32_t warhead_type);
+WASM_IMPORT("protologic", "missilelauncher_set_warheadtype", missilelauncher_set_warheadtype, void, int32_t index, int32_t* warhead_type);
 

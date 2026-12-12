@@ -130,12 +130,12 @@ export function gun0_trigger(): void {
 
 // @ts-ignore
 @external("protologic", "gun0_reload")
-declare function _internal_gun0_reload(ammo: i32): void;
+declare function _internal_gun0_reload(ammo: StaticArray<u8>): void;
 
 /**
  */
 export function gun0_reload(ammo: i32): void {
-	return _internal_gun0_reload(ammo);
+	return _internal_gun0_reload(ammo.data);
 }
 
 // @ts-ignore
@@ -180,12 +180,12 @@ export function gun1_trigger(): void {
 
 // @ts-ignore
 @external("protologic", "gun1_reload")
-declare function _internal_gun1_reload(ammo: i32): void;
+declare function _internal_gun1_reload(ammo: StaticArray<u8>): void;
 
 /**
  */
 export function gun1_reload(ammo: i32): void {
-	return _internal_gun1_reload(ammo);
+	return _internal_gun1_reload(ammo.data);
 }
 
 // @ts-ignore
@@ -230,12 +230,12 @@ export function gun2_trigger(): void {
 
 // @ts-ignore
 @external("protologic", "gun2_reload")
-declare function _internal_gun2_reload(ammo: i32): void;
+declare function _internal_gun2_reload(ammo: StaticArray<u8>): void;
 
 /**
  */
 export function gun2_reload(ammo: i32): void {
-	return _internal_gun2_reload(ammo);
+	return _internal_gun2_reload(ammo.data);
 }
 
 // @ts-ignore
@@ -280,12 +280,12 @@ export function gun3_trigger(): void {
 
 // @ts-ignore
 @external("protologic", "gun3_reload")
-declare function _internal_gun3_reload(ammo: i32): void;
+declare function _internal_gun3_reload(ammo: StaticArray<u8>): void;
 
 /**
  */
 export function gun3_reload(ammo: i32): void {
-	return _internal_gun3_reload(ammo);
+	return _internal_gun3_reload(ammo.data);
 }
 
 // @ts-ignore
@@ -340,21 +340,21 @@ export function missilelauncher_trigger(index: i32): void {
 
 // @ts-ignore
 @external("protologic", "missilelauncher_set_enginetype")
-declare function _internal_missilelauncher_set_enginetype(index: i32, engine_type: i32): void;
+declare function _internal_missilelauncher_set_enginetype(index: i32, engine_type: StaticArray<u8>): void;
 
 /**
  */
 export function missilelauncher_set_enginetype(index: i32, engine_type: i32): void {
-	return _internal_missilelauncher_set_enginetype(index, engine_type);
+	return _internal_missilelauncher_set_enginetype(index, engine_type.data);
 }
 
 // @ts-ignore
 @external("protologic", "missilelauncher_set_warheadtype")
-declare function _internal_missilelauncher_set_warheadtype(index: i32, warhead_type: i32): void;
+declare function _internal_missilelauncher_set_warheadtype(index: i32, warhead_type: StaticArray<u8>): void;
 
 /**
  */
 export function missilelauncher_set_warheadtype(index: i32, warhead_type: i32): void {
-	return _internal_missilelauncher_set_warheadtype(index, warhead_type);
+	return _internal_missilelauncher_set_warheadtype(index, warhead_type.data);
 }
 

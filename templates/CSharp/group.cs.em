@@ -15,29 +15,33 @@ namespace ProtoLogic.Bindings;
 @[ end if ]@
 public static partial class @(convert_name(group.name)) {
 @	@[ for function in group ]@
+@	@[ if function.deprecated ]@
+	[Obsolete]
+@	@[ end if ]@
 	[WasmImportLinkage]
     [DllImport("@(group.module)", EntryPoint = "@(function.name)")]
 @	@[ if function.name.startswith("const_get_") ]@
-	private static extern @(retype(function.getResult(0))) @(convert_name(function.name))(@
+	private static extern @(retype(function.getResult(0), enum=True)) @(convert_name(function.name))(@
 @	@[ else ]@
-	public static extern @(retype(function.getResult(0))) @(convert_name(function.name))(@
+	public static extern @(retype(function.getResult(0), enum=True)) @(convert_name(function.name))(@
 @	@[ end if ]@
 @	@[ for i in range(len(function.args)) ]@
 @	@{ arg = function.args[i] }@
+@	@{ _ = print(arg) if function.name == "missilelauncher_set_warheadtype" else None }@
 @	@( ", " if i > 0 else "" )@
 @	@[ if arg.count and arg.readonly ]@
-@	in @(retype(arg))@
+@	in @(retype(arg, enum=True))@
 @	@[ elif arg.count ]@
-@	ref @(retype(arg))@
+@	ref @(retype(arg, enum=True))@
 @	@[ else ]@
-@	@("ref " if not isinstance(arg.type, WasmType) else "")@(retype(arg))@
+@	@("ref " if isinstance(arg.type, BindingsStruct) else "")@(retype(arg.type, enum=True))@
 @	@[ end if ]@
 @	 @(arg.name)@
 @	@[ end for ]@
 @	);
 @
 @	@[ if function.name.startswith("const_get_") ]@
-	public static readonly @(retype(function.getResult(0))) @(convert_name(function.name.replace("const_get_", ""))) = @(convert_name(function.name))();
+	public static readonly @(retype(function.getResult(0), enum=True)) @(convert_name(function.name.replace("const_get_", ""))) = @(convert_name(function.name))();
 @	@[ end if ]@
 
 @	@[ end for ]@

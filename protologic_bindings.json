@@ -1,12 +1,40 @@
 {
 	"version": "0.4.0",
+	"enums": {
+		"EntityTypes": {
+			"SpaceBattleShip": 0,
+			"SpaceHulk": 1,
+			"Missile": 2,
+			"NuclearShell": 3,
+			"Explosion": 4,
+			"Asteroid": 5,
+			"VictoryMarker": 6,
+			"FlakShell": 7,
+			"APShell": 8
+		},
+		"AmmoType": {
+			"Flak": 0,
+			"ArmourPiercing": 1
+		},
+		"MissileEngine": {
+			"LowThrust": 0,
+			"MedThrust": 1,
+			"HighThrust": 2
+		},
+		"MissileWarhead": {
+			"Nuclear": 0,
+			"Inert": 1,
+			"Flak": 2,
+			"Jammer": 3
+		}
+	},
 	"structs": {
 		"RadarContactInfo": {
 			"description": "Contact info.",
 			"size": 32,
 			"fields": [
 				{ "name": "id", "type": "i64", "offset": 0 },
-				{ "name": "type", "type": "i32", "offset": 8 },
+				{ "name": "type", "type": "EntityTypes", "offset": 8 },
 				{ "name": "signal_strength", "type": "f32", "offset": 12 },
 				{ "name": "x", "type": "f32", "offset": 16 },
 				{ "name": "y", "type": "f32", "offset": 20 },
@@ -28,85 +56,90 @@
 				{ "name": "w", "type": "f32", "offset": 12 }
 			]
 		},
-		"QS_GunData": {
-			"fields": [
-				{ "name": "bearing", "type": "f32", "offset": 0 },
-				{ "name": "elevation", "type": "f32", "offset": 96 },
-				{ "name": "refire_time", "type": "f32", "offset": 188 },
-				{ "name": "reload_time", "type": "f32", "offset": 280 },
-				{ "name": "magazine_capacity", "type": "u16", "offset": 372 },
-				{ "name": "magazine_remaining", "type": "u16", "offset": 418 },
-				{ "name": "ammo_type", "type": "i32", "offset": 464 }
-			]
-		},
 		"_MainState": {
 			"quickstate": {
 				"name": "MainState",
 				"init_function": "sharedmemory_set_readaddress"
 			},
 			"fields": [
-				{ "name": "position", "type": "PackedVector3", "offset": 0 },
-				{ "name": "velocity", "type": "PackedVector3", "offset": 12 },
-				{ "name": "orientation", "type": "PackedQuaternion", "offset": 24 },
-				{ "name": "angular_velocity", "type": "PackedVector3", "offset": 40 },
-				{ "name": "radar_contact_count", "type": "i32", "offset": 52 },
-				{ "name": "gun_data0", "type": "QS_GunData", "offset": 56 },
-				{ "name": "gun_data1", "type": "QS_GunData", "offset": 60 },
-				{ "name": "gun_data2", "type": "QS_GunData", "offset": 64 },
-				{ "name": "gun_data3", "type": "QS_GunData", "offset": 68 },
-				{ "name": "gun_bearing0", "type": "f32", "offset": 56 },
-				{ "name": "gun_bearing1", "type": "f32", "offset": 60 },
-				{ "name": "gun_bearing2", "type": "f32", "offset": 64 },
-				{ "name": "gun_bearing3", "type": "f32", "offset": 68 },
-				{ "name": "gun_elevation0", "type": "f32", "offset": 152 },
-				{ "name": "gun_elevation1", "type": "f32", "offset": 156 },
-				{ "name": "gun_elevation2", "type": "f32", "offset": 160 },
-				{ "name": "gun_elevation3", "type": "f32", "offset": 164 },
-				{ "name": "gun_refire_time0", "type": "f32", "offset": 244 },
-				{ "name": "gun_refire_time1", "type": "f32", "offset": 248 },
-				{ "name": "gun_refire_time2", "type": "f32", "offset": 252 },
-				{ "name": "gun_refire_time3", "type": "f32", "offset": 256 },
-				{ "name": "gun_reload_time0", "type": "f32", "offset": 336 },
-				{ "name": "gun_reload_time1", "type": "f32", "offset": 340 },
-				{ "name": "gun_reload_time2", "type": "f32", "offset": 344 },
-				{ "name": "gun_reload_time3", "type": "f32", "offset": 348 },
-				{ "name": "gun_magazine_capacity0", "type": "u16", "offset": 428 },
-				{ "name": "gun_magazine_capacity1", "type": "u16", "offset": 430 },
-				{ "name": "gun_magazine_capacity2", "type": "u16", "offset": 432 },
-				{ "name": "gun_magazine_capacity3", "type": "u16", "offset": 434 },
-				{ "name": "gun_magazine_remaining0", "type": "u16", "offset": 474 },
-				{ "name": "gun_magazine_remaining1", "type": "u16", "offset": 476 },
-				{ "name": "gun_magazine_remaining2", "type": "u16", "offset": 478 },
-				{ "name": "gun_magazine_remaining3", "type": "u16", "offset": 480 },
-				{ "name": "gun_ammo_type0", "type": "i32", "offset": 520 },
-				{ "name": "gun_ammo_type1", "type": "i32", "offset": 522 },
-				{ "name": "gun_ammo_type2", "type": "i32", "offset": 524 },
-				{ "name": "gun_ammo_type3", "type": "i32", "offset": 526 },
-				{ "name": "engine_fuel_amount", "type": "f32", "offset": 566 },
-				{ "name": "engine_fuel_capacity", "type": "f32", "offset": 570 },
-				{ "name": "engine_throttle", "type": "f32", "offset": 574 },
-				{ "name": "radar_noise", "type": "f32", "offset": 578 },
-				{ "name": "mass", "type": "f32", "offset": 582 },
-				{ "name": "missile_launcher_stockpile", "type": "u16", "offset": 586 },
-				{ "name": "missile_launcher_reload_time0", "type": "f32", "offset": 588 },
-				{ "name": "missile_launcher_reload_time1", "type": "f32", "offset": 592 },
-				{ "name": "missile_launcher_reload_time2", "type": "f32", "offset": 596 },
-				{ "name": "missile_launcher_reload_time3", "type": "f32", "offset": 600 },
-				{ "name": "missile_launcher_reload_time4", "type": "f32", "offset": 604 },
-				{ "name": "missile_launcher_reload_time5", "type": "f32", "offset": 608 },
-				{ "name": "missile_launcher_reload_time6", "type": "f32", "offset": 612 },
-				{ "name": "missile_launcher_reload_time7", "type": "f32", "offset": 616 },
-				{ "name": "missile_launcher_reload_time8", "type": "f32", "offset": 620 },
-				{ "name": "missile_launcher_reload_time9", "type": "f32", "offset": 624 },
-				{ "name": "missile_launcher_reload_time10", "type": "f32", "offset": 628 },
-				{ "name": "missile_launcher_reload_time11", "type": "f32", "offset": 632 },
-				{ "name": "missile_launcher_reload_time12", "type": "f32", "offset": 636 },
-				{ "name": "missile_launcher_reload_time13", "type": "f32", "offset": 640 },
-				{ "name": "missile_launcher_reload_time14", "type": "f32", "offset": 644 },
-				{ "name": "missile_launcher_reload_time15", "type": "f32", "offset": 648 },
-				{ "name": "missile_launcher_reload_time16", "type": "f32", "offset": 656 },
-				{ "name": "missile_launcher_reload_time17", "type": "f32", "offset": 656 },
-				{ "name": "missile_launcher_reload_time18", "type": "f32", "offset": 660 }
+				{ "name": "Position", "type": "PackedVector3", "offset": 0 },
+				{ "name": "Velocity", "type": "PackedVector3", "offset": 12 },
+				{ "name": "Orientation", "type": "PackedQuaternion", "offset": 24 },
+				{ "name": "AngularVelocity", "type": "PackedVector3", "offset": 40 },
+
+				{ "name": "RadarContactCount", "type": "i32", "offset": 52 },
+
+				{ "name": "GunBearing0", "type": "f32", "offset": 56 },
+				{ "name": "GunBearing1", "type": "f32", "offset": 60 },
+				{ "name": "GunBearing2", "type": "f32", "offset": 64 },
+				{ "name": "GunBearing3", "type": "f32", "offset": 68 },
+
+				{ "name": "GunElevation0", "type": "f32", "offset": 152 },
+				{ "name": "GunElevation1", "type": "f32", "offset": 156 },
+				{ "name": "GunElevation2", "type": "f32", "offset": 160 },
+				{ "name": "GunElevation3", "type": "f32", "offset": 164 },
+
+				{ "name": "GunRefireTime0", "type": "f32", "offset": 244 },
+				{ "name": "GunRefireTime1", "type": "f32", "offset": 248 },
+				{ "name": "GunRefireTime2", "type": "f32", "offset": 252 },
+				{ "name": "GunRefireTime3", "type": "f32", "offset": 256 },
+
+				{ "name": "GunReloadTime0", "type": "f32", "offset": 336 },
+				{ "name": "GunReloadTime1", "type": "f32", "offset": 340 },
+				{ "name": "GunReloadTime2", "type": "f32", "offset": 344 },
+				{ "name": "GunReloadTime3", "type": "f32", "offset": 348 },
+
+				{ "name": "GunMagazineCapacity0", "type": "u16", "offset": 428 },
+				{ "name": "GunMagazineCapacity1", "type": "u16", "offset": 430 },
+				{ "name": "GunMagazineCapacity2", "type": "u16", "offset": 432 },
+				{ "name": "GunMagazineCapacity3", "type": "u16", "offset": 434 },
+
+				{ "name": "GunMagazineRemaining0", "type": "u16", "offset": 474 },
+				{ "name": "GunMagazineRemaining1", "type": "u16", "offset": 476 },
+				{ "name": "GunMagazineRemaining2", "type": "u16", "offset": 478 },
+				{ "name": "GunMagazineRemaining3", "type": "u16", "offset": 480 },
+
+				{ "name": "GunAmmoType0", "type": "AmmoType", "offset": 520 },
+				{ "name": "GunAmmoType1", "type": "AmmoType", "offset": 522 },
+				{ "name": "GunAmmoType2", "type": "AmmoType", "offset": 524 },
+				{ "name": "GunAmmoType3", "type": "AmmoType", "offset": 526 },
+
+				{ "name": "EngineFuelAmount", "type": "f32", "offset": 566 },
+				{ "name": "EngineFuelCapacity", "type": "f32", "offset": 570 },
+				{ "name": "EngineThrottle", "type": "f32", "offset": 574 },
+
+				{ "name": "RadarNoise", "type": "f32", "offset": 578 },
+				{ "name": "Mass", "type": "f32", "offset": 582 },
+
+				{ "name": "MissileStockpile", "type": "u16", "offset": 586 },
+
+				{ "name": "MissileLauncherReloadTime0", "type": "f32", "offset": 588 },
+				{ "name": "MissileLauncherReloadTime1", "type": "f32", "offset": 592 },
+				{ "name": "MissileLauncherReloadTime2", "type": "f32", "offset": 596 },
+				{ "name": "MissileLauncherReloadTime3", "type": "f32", "offset": 600 },
+				{ "name": "MissileLauncherReloadTime4", "type": "f32", "offset": 604 },
+				{ "name": "MissileLauncherReloadTime5", "type": "f32", "offset": 608 },
+				{ "name": "MissileLauncherReloadTime6", "type": "f32", "offset": 612 },
+				{ "name": "MissileLauncherReloadTime7", "type": "f32", "offset": 616 },
+				{ "name": "MissileLauncherReloadTime8", "type": "f32", "offset": 620 },
+				{ "name": "MissileLauncherReloadTime9", "type": "f32", "offset": 624 },
+				{ "name": "MissileLauncherReloadTime10", "type": "f32", "offset": 628 },
+				{ "name": "MissileLauncherReloadTime11", "type": "f32", "offset": 632 },
+				{ "name": "MissileLauncherReloadTime12", "type": "f32", "offset": 636 },
+				{ "name": "MissileLauncherReloadTime13", "type": "f32", "offset": 640 },
+				{ "name": "MissileLauncherReloadTime14", "type": "f32", "offset": 644 },
+				{ "name": "MissileLauncherReloadTime15", "type": "f32", "offset": 648 },
+				{ "name": "MissileLauncherReloadTime16", "type": "f32", "offset": 652 },
+				{ "name": "MissileLauncherReloadTime17", "type": "f32", "offset": 656 },
+				{ "name": "MissileLauncherReloadTime18", "type": "f32", "offset": 660 },
+
+				{ "name": "EngineThrust", "type": "f32", "offset": 664 },
+				{ "name": "EngineFuelConsumption", "type": "f32", "offset": 668 },
+
+				{ "name": "RadioReceiverCount", "type": "i32", "offset": 672 },
+				{ "name": "IsDebugging", "type": "i32", "offset": 676 },
+				{ "name": "VehicleId", "type": "i64", "offset": 680 },
+				{ "name": "HasWarhead", "type": "i32", "offset": 688 }
 			]
 		}
 	},
@@ -316,7 +349,7 @@
 				},
 				"gun0_reload": {
 					"args": [
-						{ "name": "ammo", "type": "i32" }
+						{ "name": "ammo", "type": "AmmoType" }
 					]
 				},
 				"gun1_set_bearing": {
@@ -338,7 +371,7 @@
 				},
 				"gun1_reload": {
 					"args": [
-						{ "name": "ammo", "type": "i32" }
+						{ "name": "ammo", "type": "AmmoType" }
 					]
 				},
 				"gun2_set_bearing": {
@@ -360,7 +393,7 @@
 				},
 				"gun2_reload": {
 					"args": [
-						{ "name": "ammo", "type": "i32" }
+						{ "name": "ammo", "type": "AmmoType" }
 					]
 				},
 				"gun3_set_bearing": {
@@ -382,7 +415,7 @@
 				},
 				"gun3_reload": {
 					"args": [
-						{ "name": "ammo", "type": "i32" }
+						{ "name": "ammo", "type": "AmmoType" }
 					]
 				},
 				"debug_shape_sphere_create": {
@@ -430,13 +463,13 @@
 				"missilelauncher_set_enginetype": {
 					"args": [
 						{ "name": "index", "type": "i32" },
-						{ "name": "engine_type", "type": "i32" }
+						{ "name": "engine_type", "type": "MissileEngine" }
 					]
 				},
 				"missilelauncher_set_warheadtype": {
 					"args": [
 						{ "name": "index", "type": "i32" },
-						{ "name": "warhead_type", "type": "i32" }
+						{ "name": "warhead_type", "type": "MissileWarhead" }
 					]
 				}
 			}
@@ -469,12 +502,6 @@
 		"radio": {
 			"module": "protologic",
 			"functions": {
-				"set_radio_rx_buffer": {
-					"args": [
-						{ "name": "addr", "type": "RadarContactInfo", "count": "len" },
-						{ "name": "len", "type": "i32" }
-					]
-				},
 				"radio_tx": {
 					"args": [
 						{ "name": "message", "type": "u64" },
@@ -485,6 +512,15 @@
 					"args": [
 						{ "name": "filter", "type": "u64" },
 						{ "name": "mask", "type": "u64" }
+					]
+				},
+				"radio_rx": {
+					"args": [
+						{ "name": "addr", "type": "u64", "count": "len" },
+						{ "name": "len", "type": "i32" }
+					],
+					"results": [
+						{ "name": "count", "type": "i32" }
 					]
 				}
 			}

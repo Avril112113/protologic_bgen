@@ -25,7 +25,7 @@ export class RadarContactInfo {
 	}
 
 	get type(): i32 {
-		return load<i32>(changetype<usize>(this._data) + this._offset, 8, 1);
+		return new i32(this._data, 8);
 	}
 
 	get signal_strength(): f32 {

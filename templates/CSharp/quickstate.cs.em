@@ -14,6 +14,6 @@ public static class @(quickstate.name) {
 	}
 
 @	@[ for field in struct.fields.values() ]@
-	public static @(retype(field.type)) @(field.name)() => _data.@(field.name);
+	public static @(retype(field.type, enum=True)) @(field.name) => _data.@(field.name);
 @	@[ end for ]@
 }

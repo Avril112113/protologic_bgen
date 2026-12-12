@@ -59,7 +59,7 @@ public static partial class Actions {
 
 	[WasmImportLinkage]
     [DllImport("protologic", EntryPoint = "gun0_reload")]
-	public static extern void Gun0Reload(int ammo);
+	public static extern void Gun0Reload(AmmoType ammo);
 
 	[WasmImportLinkage]
     [DllImport("protologic", EntryPoint = "gun1_set_bearing")]
@@ -79,7 +79,7 @@ public static partial class Actions {
 
 	[WasmImportLinkage]
     [DllImport("protologic", EntryPoint = "gun1_reload")]
-	public static extern void Gun1Reload(int ammo);
+	public static extern void Gun1Reload(AmmoType ammo);
 
 	[WasmImportLinkage]
     [DllImport("protologic", EntryPoint = "gun2_set_bearing")]
@@ -99,7 +99,7 @@ public static partial class Actions {
 
 	[WasmImportLinkage]
     [DllImport("protologic", EntryPoint = "gun2_reload")]
-	public static extern void Gun2Reload(int ammo);
+	public static extern void Gun2Reload(AmmoType ammo);
 
 	[WasmImportLinkage]
     [DllImport("protologic", EntryPoint = "gun3_set_bearing")]
@@ -119,7 +119,7 @@ public static partial class Actions {
 
 	[WasmImportLinkage]
     [DllImport("protologic", EntryPoint = "gun3_reload")]
-	public static extern void Gun3Reload(int ammo);
+	public static extern void Gun3Reload(AmmoType ammo);
 
 	[WasmImportLinkage]
     [DllImport("protologic", EntryPoint = "debug_shape_sphere_create")]
@@ -143,10 +143,10 @@ public static partial class Actions {
 
 	[WasmImportLinkage]
     [DllImport("protologic", EntryPoint = "missilelauncher_set_enginetype")]
-	public static extern void MissileLauncherSetEnginetype(int index, int engine_type);
+	public static extern void MissileLauncherSetEngineType(int index, MissileEngine engine_type);
 
 	[WasmImportLinkage]
     [DllImport("protologic", EntryPoint = "missilelauncher_set_warheadtype")]
-	public static extern void MissileLauncherSetWarheadtype(int index, int warhead_type);
+	public static extern void MissileLauncherSetWarheadType(int index, MissileWarhead warhead_type);
 
 }

@@ -6,7 +6,7 @@ from .wasm_type import WasmType
 
 class BindingsDef:
 	name: str
-	type: Union["BindingsStruct",WasmType]
+	type: "BindingsEnum | BindingsStruct | WasmType"
 	description: str = ""
 	count: str | None = None
 	offset: int|None = None
@@ -16,13 +16,15 @@ class BindingsDef:
 		self._bindings = bindings
 
 	def __repr__(self):
-		return f"<{self.__class__.__name__} name=\"{self.name}\">"
+		return f"<{self.__class__.__name__} name=\"{self.name}\" type={self.type}>"
 
 	def updateFromJson(self, data: dict) -> Self:
 		self.name = data["name"]
 		type_name = data["type"]
 		if type_name in WasmType:
 			self.type = WasmType(type_name)
+		elif type_name in self._bindings.enums:
+			self.type = self._bindings.enums[type_name]
 		elif type_name in self._bindings.structs:
 			self.type = self._bindings.structs[type_name]
 		else:
@@ -59,6 +61,34 @@ class BindingsQuickStateInfo:
 	@property
 	def init_function(self):
 		return self.init_function_group.functions[self._func_name]
+
+
+class BindingsEnum:
+	byteCount = 4  # i32
+
+	name: str
+	fields: OrderedDict[str, BindingsDef]
+	_has_updated = False
+
+	def __init__(self, bindings: "Bindings", name: str):
+		self._bindings = bindings
+		self.name = name
+		self.fields = OrderedDict()
+
+	def __repr__(self):
+		return f"<{self.__class__.__name__} name=\"{self.name}\">"
+
+	def __iter__(self):
+		return self.fields.values().__iter__()
+
+	def __getitem__(self, name: str):
+		return self.fields.get(name, None)
+
+	def updateFromJson(self, data: dict) -> Self:
+		self._has_updated = True
+		for (field_name, field_value) in data.items():
+			self.fields[field_name] = field_value
+		return self
 
 
 class BindingsStruct:
@@ -206,6 +236,7 @@ class Bindings:
 	version: str
 
 	def __init__(self):
+		self.enums: dict[str, BindingsEnum] = {}
 		self.structs: dict[str, BindingsStruct] = {}
 		self.groups: dict[str, BindingsGroup] = {}
 
@@ -214,6 +245,8 @@ class Bindings:
 
 	def updateFromJson(self, data: dict) -> Self:
 		self.version = data["version"]
+		for name, structData in data["enums"].items():
+			self.enums[name] = BindingsEnum(self, name).updateFromJson(structData)
 		for name, structData in data["structs"].items():
 			self.structs[name] = BindingsStruct(self, name).updateFromJson(structData)
 		for name, groupData in data["groups"].items():

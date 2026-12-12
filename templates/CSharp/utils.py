@@ -31,6 +31,8 @@ CONVERT_WORDS = [
     "address",
     "armour",
     "piercing",
+    "warhead",
+    "type"
 ]
 
 def convert_name(name: str) -> str:

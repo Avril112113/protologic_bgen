@@ -5,7 +5,6 @@ import {_MainState} from "./_MainState";
 import {sharedmemory_set_readaddress} from "./queries";
 import {PackedVector3} from "./PackedVector3";
 import {PackedQuaternion} from "./PackedQuaternion";
-import {QS_GunData} from "./QS_GunData";
 
 
 let _data: _MainState = new _MainState();
@@ -17,252 +16,260 @@ export function __internal_init__MainState(): void {
 __internal_init__MainState();
 
 export class MainState {
-	static get position(): PackedVector3 {
-		return _data.position;
+	static get Position(): PackedVector3 {
+		return _data.Position;
 	}
 
-	static get velocity(): PackedVector3 {
-		return _data.velocity;
+	static get Velocity(): PackedVector3 {
+		return _data.Velocity;
 	}
 
-	static get orientation(): PackedQuaternion {
-		return _data.orientation;
+	static get Orientation(): PackedQuaternion {
+		return _data.Orientation;
 	}
 
-	static get angular_velocity(): PackedVector3 {
-		return _data.angular_velocity;
+	static get AngularVelocity(): PackedVector3 {
+		return _data.AngularVelocity;
 	}
 
-	static get radar_contact_count(): i32 {
-		return _data.radar_contact_count;
+	static get RadarContactCount(): i32 {
+		return _data.RadarContactCount;
 	}
 
-	static get gun_data0(): QS_GunData {
-		return _data.gun_data0;
+	static get GunBearing0(): f32 {
+		return _data.GunBearing0;
 	}
 
-	static get gun_data1(): QS_GunData {
-		return _data.gun_data1;
+	static get GunBearing1(): f32 {
+		return _data.GunBearing1;
 	}
 
-	static get gun_data2(): QS_GunData {
-		return _data.gun_data2;
+	static get GunBearing2(): f32 {
+		return _data.GunBearing2;
 	}
 
-	static get gun_data3(): QS_GunData {
-		return _data.gun_data3;
+	static get GunBearing3(): f32 {
+		return _data.GunBearing3;
 	}
 
-	static get gun_bearing0(): f32 {
-		return _data.gun_bearing0;
+	static get GunElevation0(): f32 {
+		return _data.GunElevation0;
 	}
 
-	static get gun_bearing1(): f32 {
-		return _data.gun_bearing1;
+	static get GunElevation1(): f32 {
+		return _data.GunElevation1;
 	}
 
-	static get gun_bearing2(): f32 {
-		return _data.gun_bearing2;
+	static get GunElevation2(): f32 {
+		return _data.GunElevation2;
 	}
 
-	static get gun_bearing3(): f32 {
-		return _data.gun_bearing3;
+	static get GunElevation3(): f32 {
+		return _data.GunElevation3;
 	}
 
-	static get gun_elevation0(): f32 {
-		return _data.gun_elevation0;
+	static get GunRefireTime0(): f32 {
+		return _data.GunRefireTime0;
 	}
 
-	static get gun_elevation1(): f32 {
-		return _data.gun_elevation1;
+	static get GunRefireTime1(): f32 {
+		return _data.GunRefireTime1;
 	}
 
-	static get gun_elevation2(): f32 {
-		return _data.gun_elevation2;
+	static get GunRefireTime2(): f32 {
+		return _data.GunRefireTime2;
 	}
 
-	static get gun_elevation3(): f32 {
-		return _data.gun_elevation3;
+	static get GunRefireTime3(): f32 {
+		return _data.GunRefireTime3;
 	}
 
-	static get gun_refire_time0(): f32 {
-		return _data.gun_refire_time0;
+	static get GunReloadTime0(): f32 {
+		return _data.GunReloadTime0;
 	}
 
-	static get gun_refire_time1(): f32 {
-		return _data.gun_refire_time1;
+	static get GunReloadTime1(): f32 {
+		return _data.GunReloadTime1;
 	}
 
-	static get gun_refire_time2(): f32 {
-		return _data.gun_refire_time2;
+	static get GunReloadTime2(): f32 {
+		return _data.GunReloadTime2;
 	}
 
-	static get gun_refire_time3(): f32 {
-		return _data.gun_refire_time3;
+	static get GunReloadTime3(): f32 {
+		return _data.GunReloadTime3;
 	}
 
-	static get gun_reload_time0(): f32 {
-		return _data.gun_reload_time0;
+	static get GunMagazineCapacity0(): u16 {
+		return _data.GunMagazineCapacity0;
 	}
 
-	static get gun_reload_time1(): f32 {
-		return _data.gun_reload_time1;
+	static get GunMagazineCapacity1(): u16 {
+		return _data.GunMagazineCapacity1;
 	}
 
-	static get gun_reload_time2(): f32 {
-		return _data.gun_reload_time2;
+	static get GunMagazineCapacity2(): u16 {
+		return _data.GunMagazineCapacity2;
 	}
 
-	static get gun_reload_time3(): f32 {
-		return _data.gun_reload_time3;
+	static get GunMagazineCapacity3(): u16 {
+		return _data.GunMagazineCapacity3;
 	}
 
-	static get gun_magazine_capacity0(): u16 {
-		return _data.gun_magazine_capacity0;
+	static get GunMagazineRemaining0(): u16 {
+		return _data.GunMagazineRemaining0;
 	}
 
-	static get gun_magazine_capacity1(): u16 {
-		return _data.gun_magazine_capacity1;
+	static get GunMagazineRemaining1(): u16 {
+		return _data.GunMagazineRemaining1;
 	}
 
-	static get gun_magazine_capacity2(): u16 {
-		return _data.gun_magazine_capacity2;
+	static get GunMagazineRemaining2(): u16 {
+		return _data.GunMagazineRemaining2;
 	}
 
-	static get gun_magazine_capacity3(): u16 {
-		return _data.gun_magazine_capacity3;
+	static get GunMagazineRemaining3(): u16 {
+		return _data.GunMagazineRemaining3;
 	}
 
-	static get gun_magazine_remaining0(): u16 {
-		return _data.gun_magazine_remaining0;
+	static get GunAmmoType0(): i32 {
+		return _data.GunAmmoType0;
 	}
 
-	static get gun_magazine_remaining1(): u16 {
-		return _data.gun_magazine_remaining1;
+	static get GunAmmoType1(): i32 {
+		return _data.GunAmmoType1;
 	}
 
-	static get gun_magazine_remaining2(): u16 {
-		return _data.gun_magazine_remaining2;
+	static get GunAmmoType2(): i32 {
+		return _data.GunAmmoType2;
 	}
 
-	static get gun_magazine_remaining3(): u16 {
-		return _data.gun_magazine_remaining3;
+	static get GunAmmoType3(): i32 {
+		return _data.GunAmmoType3;
 	}
 
-	static get gun_ammo_type0(): i32 {
-		return _data.gun_ammo_type0;
+	static get EngineFuelAmount(): f32 {
+		return _data.EngineFuelAmount;
 	}
 
-	static get gun_ammo_type1(): i32 {
-		return _data.gun_ammo_type1;
+	static get EngineFuelCapacity(): f32 {
+		return _data.EngineFuelCapacity;
 	}
 
-	static get gun_ammo_type2(): i32 {
-		return _data.gun_ammo_type2;
+	static get EngineThrottle(): f32 {
+		return _data.EngineThrottle;
 	}
 
-	static get gun_ammo_type3(): i32 {
-		return _data.gun_ammo_type3;
+	static get RadarNoise(): f32 {
+		return _data.RadarNoise;
 	}
 
-	static get engine_fuel_amount(): f32 {
-		return _data.engine_fuel_amount;
+	static get Mass(): f32 {
+		return _data.Mass;
 	}
 
-	static get engine_fuel_capacity(): f32 {
-		return _data.engine_fuel_capacity;
+	static get MissileStockpile(): u16 {
+		return _data.MissileStockpile;
 	}
 
-	static get engine_throttle(): f32 {
-		return _data.engine_throttle;
+	static get MissileLauncherReloadTime0(): f32 {
+		return _data.MissileLauncherReloadTime0;
 	}
 
-	static get radar_noise(): f32 {
-		return _data.radar_noise;
+	static get MissileLauncherReloadTime1(): f32 {
+		return _data.MissileLauncherReloadTime1;
 	}
 
-	static get mass(): f32 {
-		return _data.mass;
+	static get MissileLauncherReloadTime2(): f32 {
+		return _data.MissileLauncherReloadTime2;
 	}
 
-	static get missile_launcher_stockpile(): u16 {
-		return _data.missile_launcher_stockpile;
+	static get MissileLauncherReloadTime3(): f32 {
+		return _data.MissileLauncherReloadTime3;
 	}
 
-	static get missile_launcher_reload_time0(): f32 {
-		return _data.missile_launcher_reload_time0;
+	static get MissileLauncherReloadTime4(): f32 {
+		return _data.MissileLauncherReloadTime4;
 	}
 
-	static get missile_launcher_reload_time1(): f32 {
-		return _data.missile_launcher_reload_time1;
+	static get MissileLauncherReloadTime5(): f32 {
+		return _data.MissileLauncherReloadTime5;
 	}
 
-	static get missile_launcher_reload_time2(): f32 {
-		return _data.missile_launcher_reload_time2;
+	static get MissileLauncherReloadTime6(): f32 {
+		return _data.MissileLauncherReloadTime6;
 	}
 
-	static get missile_launcher_reload_time3(): f32 {
-		return _data.missile_launcher_reload_time3;
+	static get MissileLauncherReloadTime7(): f32 {
+		return _data.MissileLauncherReloadTime7;
 	}
 
-	static get missile_launcher_reload_time4(): f32 {
-		return _data.missile_launcher_reload_time4;
+	static get MissileLauncherReloadTime8(): f32 {
+		return _data.MissileLauncherReloadTime8;
 	}
 
-	static get missile_launcher_reload_time5(): f32 {
-		return _data.missile_launcher_reload_time5;
+	static get MissileLauncherReloadTime9(): f32 {
+		return _data.MissileLauncherReloadTime9;
 	}
 
-	static get missile_launcher_reload_time6(): f32 {
-		return _data.missile_launcher_reload_time6;
+	static get MissileLauncherReloadTime10(): f32 {
+		return _data.MissileLauncherReloadTime10;
 	}
 
-	static get missile_launcher_reload_time7(): f32 {
-		return _data.missile_launcher_reload_time7;
+	static get MissileLauncherReloadTime11(): f32 {
+		return _data.MissileLauncherReloadTime11;
 	}
 
-	static get missile_launcher_reload_time8(): f32 {
-		return _data.missile_launcher_reload_time8;
+	static get MissileLauncherReloadTime12(): f32 {
+		return _data.MissileLauncherReloadTime12;
 	}
 
-	static get missile_launcher_reload_time9(): f32 {
-		return _data.missile_launcher_reload_time9;
+	static get MissileLauncherReloadTime13(): f32 {
+		return _data.MissileLauncherReloadTime13;
 	}
 
-	static get missile_launcher_reload_time10(): f32 {
-		return _data.missile_launcher_reload_time10;
+	static get MissileLauncherReloadTime14(): f32 {
+		return _data.MissileLauncherReloadTime14;
 	}
 
-	static get missile_launcher_reload_time11(): f32 {
-		return _data.missile_launcher_reload_time11;
+	static get MissileLauncherReloadTime15(): f32 {
+		return _data.MissileLauncherReloadTime15;
 	}
 
-	static get missile_launcher_reload_time12(): f32 {
-		return _data.missile_launcher_reload_time12;
+	static get MissileLauncherReloadTime16(): f32 {
+		return _data.MissileLauncherReloadTime16;
 	}
 
-	static get missile_launcher_reload_time13(): f32 {
-		return _data.missile_launcher_reload_time13;
+	static get MissileLauncherReloadTime17(): f32 {
+		return _data.MissileLauncherReloadTime17;
 	}
 
-	static get missile_launcher_reload_time14(): f32 {
-		return _data.missile_launcher_reload_time14;
+	static get MissileLauncherReloadTime18(): f32 {
+		return _data.MissileLauncherReloadTime18;
 	}
 
-	static get missile_launcher_reload_time15(): f32 {
-		return _data.missile_launcher_reload_time15;
+	static get EngineThrust(): f32 {
+		return _data.EngineThrust;
 	}
 
-	static get missile_launcher_reload_time16(): f32 {
-		return _data.missile_launcher_reload_time16;
+	static get EngineFuelConsumption(): f32 {
+		return _data.EngineFuelConsumption;
 	}
 
-	static get missile_launcher_reload_time17(): f32 {
-		return _data.missile_launcher_reload_time17;
+	static get RadioReceiverCount(): i32 {
+		return _data.RadioReceiverCount;
 	}
 
-	static get missile_launcher_reload_time18(): f32 {
-		return _data.missile_launcher_reload_time18;
+	static get IsDebugging(): i32 {
+		return _data.IsDebugging;
+	}
+
+	static get VehicleId(): i64 {
+		return _data.VehicleId;
+	}
+
+	static get HasWarhead(): i32 {
+		return _data.HasWarhead;
 	}
 
 }

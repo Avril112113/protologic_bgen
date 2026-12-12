@@ -23,13 +23,8 @@ inline int64_t RadarContactInfo_get_id_ret(RadarContactInfo* ptr) {
 	return tmp;
 }
 
-inline void RadarContactInfo_get_type(RadarContactInfo* ptr, int32_t* dest) {
-	memcpy(dest, ((uint8_t*)ptr) + 8, sizeof(int32_t));
-}
-inline int32_t RadarContactInfo_get_type_ret(RadarContactInfo* ptr) {
-	int32_t tmp;
-	RadarContactInfo_get_type(ptr, &tmp);
-	return tmp;
+inline int32_t* RadarContactInfo_get_type(RadarContactInfo* ptr) {
+	return (int32_t*)(ptr + 8);
 }
 
 inline void RadarContactInfo_get_signal_strength(RadarContactInfo* ptr, float* dest) {
