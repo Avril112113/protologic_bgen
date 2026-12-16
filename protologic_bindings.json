@@ -483,11 +483,6 @@
 						{ "name": "z", "type": "f32" }
 					]
 				},
-				"runninglight_set_state": {
-					"args": [
-						{ "name": "state", "type": "i32" }
-					]
-				},
 				"warhead_arm": {
 				}
 			}
@@ -652,16 +647,25 @@
 					]
 				},
 				"missilelauncher_get_enginetype": {
+					"args": [
+						{ "name": "index", "type": "i32" }
+					],
 					"results": [
 						{ "name": "value", "type": "MissileEngine" }
 					]
 				},
 				"missilelauncher_get_warheadtype": {
+					"args": [
+						{ "name": "index", "type": "i32" }
+					],
 					"results": [
 						{ "name": "value", "type": "MissileWarhead" }
 					]
 				},
 				"missilelauncher_get_fuelload": {
+					"args": [
+						{ "name": "index", "type": "i32" }
+					],
 					"results": [
 						{ "name": "value", "type": "f32" }
 					]
@@ -711,7 +715,7 @@
 				}
 			}
 		},
-		"debug": {
+		"fleetdebug": {
 			"module": "protologic",
 			"functions": {
 				"cpu_get_fuel": {

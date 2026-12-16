@@ -39,16 +39,6 @@ export function wheel_set_torque(x: f32, y: f32, z: f32): void {
 }
 
 // @ts-ignore
-@external("protologic", "runninglight_set_state")
-declare function _internal_runninglight_set_state(state: i32): void;
-
-/**
- */
-export function runninglight_set_state(state: i32): void {
-	return _internal_runninglight_set_state(state);
-}
-
-// @ts-ignore
 @external("protologic", "warhead_arm")
 declare function _internal_warhead_arm(): void;
 

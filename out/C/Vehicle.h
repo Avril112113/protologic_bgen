@@ -18,7 +18,5 @@ WASM_IMPORT("protologic", "engine_set_throttle", engine_set_throttle, void, floa
 // Set the torque for the ship to rotate.
 WASM_IMPORT("protologic", "wheel_set_torque", wheel_set_torque, void, float x, float y, float z);
 
-WASM_IMPORT("protologic", "runninglight_set_state", runninglight_set_state, void, int32_t state);
-
 WASM_IMPORT("protologic", "warhead_arm", warhead_arm, void);
 

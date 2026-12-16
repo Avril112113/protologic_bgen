@@ -155,11 +155,11 @@ class GeneratorTemplate:
 		elif isinstance(bdef, WasmType):
 			bdef = bdef.name
 		elif isinstance(bdef, BindingsEnum):
-			return self._template_retype(self.config[config_entry].get("<ENUM_PREFIX>", "") + bdef.name, config_entry) if enum else self._template_retype(WasmType.i32, config_entry, struct)
+			return self._template_retype(self.config[config_entry].get("<ENUM_PREFIX>", "") + bdef.name, config_entry, enum=enum) if enum else self._template_retype(WasmType.i32, config_entry, struct)
 		elif isinstance(bdef, BindingsStruct):
-			return self._template_retype(self.config[config_entry].get("<STRUCT_PREFIX>", "") + bdef.name, config_entry)
+			return self._template_retype(self.config[config_entry].get("<STRUCT_PREFIX>", "") + bdef.name, config_entry, enum=enum)
 		elif isinstance(bdef, BindingsDef):
-			return self._template_retype(bdef.type, config_entry, struct)
+			return self._template_retype(bdef.type, config_entry, struct, enum=enum)
 		return self.config[config_entry].get(bdef, bdef)
 
 

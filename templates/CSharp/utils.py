@@ -46,6 +46,10 @@ CONVERT_WORDS = [
     "power",
     "quick",
     "state",
+    "fleet",
+    "debug",
+    "light",
+    "running"
 ]
 
 def convert_name(name: str) -> str:

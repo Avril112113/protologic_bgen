@@ -1,4 +1,5 @@
 from collections import OrderedDict
+import re
 from typing import Self, Union
 
 from .wasm_type import WasmType
@@ -144,6 +145,20 @@ class BindingsStruct:
 		if lastField is None:
 			return 0
 		return lastField.offset + lastField.type.byteCount
+
+	def getFieldSequenceCount(self, field_name: str):
+		match = re.fullmatch(r"^(.*?)(\d+)$", field_name)
+		if not match:
+			return (0, "")
+		(name_base, position) = match.groups()
+		if position != "0":
+			return (0, "")
+
+		for i in range(0, 1000):
+			if f"{name_base}{i}" not in self.fields:
+				return (i, name_base)
+
+		return (0, "")
 
 
 class BindingsFunction:

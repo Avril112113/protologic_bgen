@@ -249,31 +249,31 @@ export function missilelauncher_set_fuelload(index: i32, load: f32): void {
 
 // @ts-ignore
 @external("protologic", "missilelauncher_get_enginetype")
-declare function _internal_missilelauncher_get_enginetype(): i32;
+declare function _internal_missilelauncher_get_enginetype(index: i32): i32;
 
 /**
  */
-export function missilelauncher_get_enginetype(): i32 {
-	return _internal_missilelauncher_get_enginetype();
+export function missilelauncher_get_enginetype(index: i32): i32 {
+	return _internal_missilelauncher_get_enginetype(index);
 }
 
 // @ts-ignore
 @external("protologic", "missilelauncher_get_warheadtype")
-declare function _internal_missilelauncher_get_warheadtype(): i32;
+declare function _internal_missilelauncher_get_warheadtype(index: i32): i32;
 
 /**
  */
-export function missilelauncher_get_warheadtype(): i32 {
-	return _internal_missilelauncher_get_warheadtype();
+export function missilelauncher_get_warheadtype(index: i32): i32 {
+	return _internal_missilelauncher_get_warheadtype(index);
 }
 
 // @ts-ignore
 @external("protologic", "missilelauncher_get_fuelload")
-declare function _internal_missilelauncher_get_fuelload(): f32;
+declare function _internal_missilelauncher_get_fuelload(index: i32): f32;
 
 /**
  */
-export function missilelauncher_get_fuelload(): f32 {
-	return _internal_missilelauncher_get_fuelload();
+export function missilelauncher_get_fuelload(index: i32): f32 {
+	return _internal_missilelauncher_get_fuelload(index);
 }
 
